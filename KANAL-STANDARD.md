@@ -29,7 +29,10 @@ Zeitzone Europe/Berlin. Die Produktion startet ca. 75 Minuten vorher.
   - Header `NEWS`
   - Intro mit Datum, „5 CYBER-NEWS“ und den 5 Schlagzeilen ab Frame 0
   - Danach je Meldung eine Szene: Fortschrittspunkte, Nummer und Titel (`newsHead`), eine Illustration, höchstens 3 kurze Fakten-Sticker, Quellen klein
-  - Zum Schluss „Tipp des Tages“ und die Folgen-Karte
+  - Dann „Tipp des Tages“
+  - Zum Schluss eine **eigene Sequenz** für „Folg uns für die tägliche Cyberlage“ (`outroFollow`)
+    - Nur „FOLG UNS!“, die Zeile darunter und die große Folgen-Karte mit Klick
+    - Keine Kopfzeile, keine Untertitel, keine anderen Infos
 - Frame 0 muss als Vorschaubild funktionieren (Hook sofort lesbar)
 - Safe-Zone: Inhalt zwischen x 96–930, nichts Wichtiges unter y ≈ 1560
 - Ende: Folgen-Karte nach dem letzten Wort, ca. 2 s Nachlauf

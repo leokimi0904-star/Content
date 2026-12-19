@@ -24,7 +24,7 @@ def walk(o, gid, out):
 
 def main():
     ep, gid = sys.argv[1].rstrip('/'), sys.argv[2]
-    files = sorted(glob.glob(os.path.expanduser('~/.claude/projects/*/*.jsonl')), key=os.path.getmtime, reverse=True)
+    files = sorted(glob.glob(os.path.expanduser('~/.claude/projects/**/*.jsonl'), recursive=True), key=os.path.getmtime, reverse=True)
     out = {}
     for f in files:
         for line in open(f, errors='ignore'):

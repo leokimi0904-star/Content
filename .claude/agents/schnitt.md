@@ -54,6 +54,9 @@ Gestaltung:
   - Intro mit Datum, `bigSticker('5 CYBER-NEWS')` und 5 Schlagzeilen ab Frame 0 (Startzeit -1)
   - je Meldung `newsScene(...)` (siehe Beispiel): `newsHead`, Illustration y 480–840, höchstens 3 Fakten-Sticker ab y 880, Quellen bei y 1200
   - Fakten-Sticker kurz halten. Sie dürfen nicht über x 930 hinausragen und nicht in die Quellenzeile laufen.
+- Schluss „Folg uns für die tägliche Cyberlage“: immer eigene Szene ab `TL['Folg']-0.3`, nur `outroFollow(t,s.F)`.
+  - Davor kein `header()` mehr; Untertitel mit `captions(t,{until:s.F-0.05})` beenden.
+  - Die vorige Szene endet bei `s.F`, eigene Hintergrundfarbe (blau). Siehe `episodes/2026-12-19-news/episode.js`.
 - Erklärvideos: `chapter(n,'TITEL',X,290,t,w('Zwei:'))` pro Warnzeichen oder Schritt.
 - Folgen-Karte: `followCard(t,END+0.15,{y:1300,clickAt:END+0.95})`.
 - Keine leeren Momente. Wenn eine Szene auf Wörter wartet, zeige Platzhalter (`cardList` mit `placeholders`), eine Illustration oder einen Zähler.

@@ -1,6 +1,6 @@
 // Daily News 2026-12-19: 5 Cyber-News (Überblick, ~50 s)
 (() => {
-const S = TL => ({ I:0, N1:TL['Eins:']-0.2, N2:TL['Zwei:']-0.2, N3:TL['Drei:']-0.2, N4:TL['Vier:']-0.2, N5:TL['Fünf:']-0.2, O:TL['Tipp']-0.25 });
+const S = TL => ({ I:0, N1:TL['Eins:']-0.2, N2:TL['Zwei:']-0.2, N3:TL['Drei:']-0.2, N4:TL['Vier:']-0.2, N5:TL['Fünf:']-0.2, O:TL['Tipp']-0.25, F:TL['Folg']-0.3 });
 const TEASER = ['Orlen: Cyberangriff','Shelly Cloud gehackt','Datenleck Douglas & Flaconi','Apple: Update!','VMware: kritische Lücken'];
 
 // Szene einer Meldung: Kopf, Grafik (draw), Fakten-Sticker, Quelle
@@ -15,11 +15,11 @@ function newsScene(t,a,n,title,t0,draw,facts,source){
 
 window.EPISODE = {
   duration: 'auto',
-  scenes: TL => { const s=S(TL); return [[s.I,Q.yellow],[s.N1,Q.blue],[s.N2,Q.coral],[s.N3,Q.cream],[s.N4,Q.mint],[s.N5,Q.blue],[s.O,Q.yellow]]; },
+  scenes: TL => { const s=S(TL); return [[s.I,Q.yellow],[s.N1,Q.blue],[s.N2,Q.coral],[s.N3,Q.cream],[s.N4,Q.mint],[s.N5,Q.blue],[s.O,Q.yellow],[s.F,Q.blue]]; },
 
   render(t){
     const s=S(TL), X=SAFE_L, END=TL['_ende'];
-    background(t); header(t,'NEWS');
+    background(t); if(t<s.F)header(t,'NEWS');
 
     // Intro: "Deine Cyber-News für heute: fünf Meldungen, eine Minute!" – Frame 0 = Vorschaubild
     let a=sceneAlpha(t,s.I,s.N1);
@@ -66,15 +66,17 @@ window.EPISODE = {
       'Quellen: heise online · Broadcom VMSA-2026-0012');
 
     // Tipp des Tages + Folgen
-    a=sceneAlpha(t,s.O,99);
+    a=sceneAlpha(t,s.O,s.F);
     if(a>0){ctx.save();ctx.globalAlpha=a;
       sticker('Tipp des Tages',X,300,t,w('Tipp'),{sz:62,w:900,fill:Q.ink,col:Q.yellow,rot:-2,lw:6,off:9});
       phishingMail(720,600,t,s.O+0.1,{code:'Passwort ändern!'});
       cardList(t,[['Phishing-Mails erwarten','mail',2,w('Rechne')],['Passwort nur in der App','phone',2,w('Passwörter2')]],{y0:880,dy:132});
-      followCard(t,END+0.15,{y:1300,clickAt:END+0.95});
       ctx.restore();}
 
-    captions(t,{until:END+0.1});
+    // Schluss: eigene Sequenz nur mit „Folg uns“
+    outroFollow(t,s.F);
+
+    captions(t,{until:s.F-0.05});
   },
 
   sfx(TL){
@@ -88,7 +90,7 @@ window.EPISODE = {
     ev.push({t:w('iOS'),type:'whoosh',d:.3,g:.15},{t:w('hundert'),type:'pop',f:520,g:.18},{t:w('Passwörter'),type:'pop',f:760,g:.22},{t:w('Update!'),type:'pop',f:900,g:.26});
     ev.push({t:w('kritische'),type:'pop',f:420,g:.2},{t:w('Ausbruch'),type:'clack',g:.32},{t:w('Patches'),type:'pop',f:700,g:.22});
     ev.push({t:w('Rechne'),type:'pop',f:640,g:.22},{t:w('Passwörter2'),type:'pop',f:700,g:.22});
-    ev.push({t:END+0.15,type:'pop',f:640,g:.25},{t:END+0.95,type:'click',g:.35});
+    ev.push({t:s.F-0.25,type:'whoosh',g:.28},{t:s.F+0.05,type:'pop',f:760,g:.3},{t:s.F+0.45,type:'pop',f:640,g:.25},{t:s.F+1.3,type:'click',g:.4});
     return ev;
   }
 };

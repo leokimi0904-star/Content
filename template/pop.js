@@ -380,3 +380,34 @@ function vmEscape(x,y,t,tOut){
     ctx.strokeStyle=Q.ink;ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(60,-80);ctx.lineTo(80,-50);ctx.lineTo(70,-20);ctx.lineTo(90,10);ctx.stroke();}
   ctx.restore();
 }
+
+// ============================================================================
+// Schluss-Sequenz „Folg uns für die tägliche Cyberlage“ – eigene Szene, nichts anderes im Bild
+// Aufruf: outroFollow(t, startzeit). Im Episoden-Render vorher KEIN header() und keine Untertitel zeigen.
+// ============================================================================
+function outroFollow(t,t0,{handle='@cyberlage.daily',sub='Täglich Cyber-News',line='für die tägliche Cyberlage',clickAt=t0+1.3}={}){
+  const a=eOut(prog(t,t0,t0+.25));if(a<=0)return;
+  ctx.save();ctx.globalAlpha*=a;
+  // „FOLG UNS!“ zentriert
+  const s1='FOLG UNS!',sz1=fit(s1,150,MAXW-40,900,F),w1=measure(s1,sz1,900,F)+44;
+  bigSticker(s1,540-w1/2,560,t,t0+0.05,{max:150,rot:-3});
+  const sz2=fit(line,56,MAXW-40,800,F),w2=measure(line,sz2,800,F)+44;
+  sticker(line,540-w2/2,780,t,t0+0.25,{sz:sz2,fill:Q.white,rot:1.5});
+  // große Folgen-Karte mit Klick
+  const k=eBack(prog(t,t0+0.45,t0+0.8));
+  if(k>0){ctx.save();ctx.translate(540,1010);ctx.scale(1.45*k,1.45*k);ctx.translate(-300,-55);
+    shadowBox(0,0,600,110,20,Q.white,{lw:5,off:8});
+    ctx.beginPath();ctx.arc(55,55,30,0,7);ctx.fillStyle=Q.red;ctx.fill();ctx.lineWidth=4;ctx.strokeStyle=Q.ink;ctx.stroke();
+    txt(handle,100,50,{sz:30,w:800,f:F,col:Q.ink});txt(sub,100,84,{sz:22,w:500,f:F,col:'#666'});
+    const clicked=t>clickAt+0.12;
+    shadowBox(430,28,145,54,27,clicked?Q.ink:Q.mint,{lw:4,off:clicked?1:4});
+    txt(clicked?'Gefolgt ✓':'Folgen',502,64,{sz:clicked?22:26,w:800,f:F,col:clicked?Q.white:Q.ink,align:'center'});
+    const kc=prog(t,clickAt,clickAt+.3);
+    if(kc>0&&kc<1){ctx.beginPath();ctx.arc(502,55,lerp(12,60,kc),0,7);ctx.strokeStyle=`rgba(20,20,20,${1-kc})`;ctx.lineWidth=4;ctx.stroke();}
+    // Finger/Cursor tippt auf den Button
+    const kp=eOut(prog(t,clickAt-0.5,clickAt));const px=lerp(620,512,kp),py=lerp(150,70,kp)+(t>clickAt&&t<clickAt+.15?4:0);
+    ctx.save();ctx.translate(px,py);ctx.rotate(-0.35);ctx.fillStyle=Q.white;ctx.strokeStyle=Q.ink;ctx.lineWidth=4;
+    ctx.beginPath();ctx.roundRect(-9,-4,18,44,9);ctx.fill();ctx.stroke();ctx.beginPath();ctx.roundRect(-16,26,34,40,12);ctx.fill();ctx.stroke();ctx.restore();
+    ctx.restore();}
+  ctx.restore();
+}

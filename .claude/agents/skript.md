@@ -22,7 +22,8 @@ Vorbild ist `episodes/2026-12-19-news/`. Ordnername: `episodes/JJJJ-MM-TT-news/`
   - „Eins: <Wer/Was>.“
   - 1–2 kurze Sätze mit der wichtigsten Folge oder Zahl
   - optional ein Mini-Tipp („Also: Update!“)
-- Tipp des Tages, der möglichst für mehrere Meldungen gilt, dann „Folg uns für die tägliche Cyberlage.“
+- Tipp des Tages, der möglichst für mehrere Meldungen gilt.
+- Letzter Satz immer genau: „Folg uns für die tägliche Cyberlage.“ Er wird eine eigene Schluss-Sequenz, im Szenenplan als letzte Szene „Outro“ eintragen.
 - Im Szenenplan je Meldung festlegen:
   - Titel (1–3 Wörter, Großbuchstaben)
   - Illustration
