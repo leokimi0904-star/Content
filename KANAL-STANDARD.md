@@ -1,27 +1,54 @@
 # cyberlage.daily – Kanal-Standard (Stand 19.12.2026)
 
+## Zeitplan (Video liegt fertig im Chat, gepostet wird vom Kanalbetreiber)
+| Format | Wann fertig | Tage | Länge |
+|---|---|---|---|
+| Daily News | 19:00 | täglich | 30–60 s |
+| Erklärvideo (WISSEN) | 17:00 | Mi, Fr, So | 30–60 s |
+
+Zeitzone Europe/Berlin. Die Produktion startet ca. 75 Minuten vorher.
+
 ## Format
 - 9:16, 1080 × 1920, 30 fps, H.264 + AAC 48 kHz, −14 LUFS
-- Daily News: 15 s · Erklärvideos (3×/Woche): Länge noch offen
-- Plattformen: TikTok + Instagram Reels (Posten macht der Kanalbetreiber selbst)
+- Plattformen: TikTok + Instagram Reels
 
 ## Design: „Pop“ (freigegeben)
-- Vorlage: `template/pop.js` (Bausteine) + `template/player.html`, Beispiel `episodes/2026-12-19-ryanair/`
-- Farbflächen je Szene (gelb, blau, creme, koralle, gelb), Farbwischer als Übergang
+- Bausteine: `template/pop.js`. Beispiele:
+  - langes Format: `episodes/2026-12-19-douglas-flaconi/` (News) und `episodes/2026-12-19-wissen-phishing/` (Erklärvideo)
+  - 15-s-Pilot: `episodes/2026-12-19-ryanair/`
+- Farbflächen je Szene (gelb, blau, koralle, creme, blau, mint, gelb), Farbwischer als Übergang
 - Dicke schwarze Konturen, harte Schatten, Schrift Rubik 800/900
-- Sticker-Captions Wort für Wort, synchron zur Stimme (dienen auch als Untertitel)
-- Flache Illustrationen (Flugzeug, Schloss, Tickets, Briefumschlag am Haken …)
+- Langes Format:
+  - Bühne für Grafik y 280–1250
+  - Untertitel Wort für Wort darunter (y ≈ 1310, aktuelles Wort gelb, `captions()`)
+  - Szenen-Sticker zeigen Schlüsselwörter, nicht den ganzen Satz
+- Erklärvideos: Header `WISSEN`, nummerierte Kapitel (`chapter()`), am Ende „Video speichern!“
+- Daily News: Header `NEWS`, Quelle in Szene A klein im Bild
 - Frame 0 muss als Vorschaubild funktionieren (Hook sofort lesbar)
 - Safe-Zone: Inhalt zwischen x 96–930, nichts Wichtiges unter y ≈ 1560
+- Ende: Folgen-Karte nach dem letzten Wort, ca. 2 s Nachlauf
 
 ## Stimme (freigegeben)
 - ElevenLabs „Jan – Social Media Creator“, voice_id `keqaIOtp0ePlmN5jgQfy`
-- Modell `eleven_v4`, Tags: [excited] Hook, [serious] Fakten, [warmly] Tipp
+- Modell `eleven_v4`, 1 Take pro Folge
+- Tags: [excited] Hook, [serious] Fakten, [warmly] Tipp
 - Schwierige Namen per IPA, z. B. APEXX → /ˈeɪpɛks/
-- 15-s-Skript: höchstens ca. 35 Wörter, sonst wird die Aufnahme zu lang
-- Musikbett leise darunter, mit Ducking (Stimme ca. 14 dB über der Musik)
+- Länge:
+  - 30–60 s ≈ 70–130 Wörter (Jan spricht ca. 2,5 Wörter/s)
+  - Im Schnitt Tempo ×1,05
+- Kosten: ca. 300–450 Credits pro Folge. Starter-Plan mit 32.300 Credits/Monat reicht für ca. 43 Folgen.
+- Musikbett leise darunter, mit Ducking
+
+## Quellen (nur sehr seriös)
+- Erste Wahl:
+  - Medien: heise online, Handelsblatt, golem, tagesschau, Spiegel, FAZ, SZ, Zeit
+  - Behörden: BSI, CERT-Bund, Verbraucherzentrale
+  - Unternehmens- und Behördenmitteilungen
+- Ergänzend, international: BleepingComputer, The Record, SecurityWeek
+- Mindestens 2 unabhängige Quellen, mindestens eine davon aus der ersten Wahl
+- Keine Blogs oder Aggregatoren als alleinige Quelle. Paywalls werden nicht umgangen.
 
 ## Inhalt
-- Nur belegte Fakten, mindestens 2 seriöse Quellen, Quelle im Bild nennen
+- Nur belegte Fakten, Quelle im Bild nennen
 - Immer mit Schutz-Tipp für Zuschauer enden
 - Handle „@cyberlage.daily“ ist Platzhalter – Verfügbarkeit noch prüfen

@@ -14,11 +14,13 @@ window.ready = (async () => {
     await f.load(); document.fonts.add(f);
   }
   TL = await (await fetch(`../${EP_DIR}/timeline.json`)).json();
+  const cr = await fetch(`../${EP_DIR}/captions.json`); if (cr.ok) WORDS = await cr.json();
   await new Promise((res, rej) => { const s = document.createElement('script'); s.src = `../${EP_DIR}/episode.js`; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   setScenes(window.EPISODE.scenes(TL));
   window.render = t => window.EPISODE.render(t);
   window.getSfx = () => window.EPISODE.sfx ? window.EPISODE.sfx(TL) : [];
-  window.duration = window.EPISODE.duration || 15;
+  const d = window.EPISODE.duration;
+  window.duration = d === 'auto' ? Math.round((TL._ende + 2.2) * 30) / 30 : (d || 15);
   window.render(0);
   return true;
 })();

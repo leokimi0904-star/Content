@@ -12,15 +12,20 @@ Verbindlich: `KANAL-STANDARD.md` (Format, Design, Stimme, Inhaltsregeln).
 4. **schnitt**: ElevenLabs-Voiceover, `episode.js`, `tools/make_video.sh`, Prüfbogen, Ergebnis `final.mp4`.
 5. Video und Caption im Chat übergeben (SendUserFile).
 
-Formate:
-- **Daily News**: täglich, 15 s.
-- **Erklärvideo**: 3× pro Woche, 30–45 s, Header `WISSEN`.
+Zeitplan (Details in `KANAL-STANDARD.md`):
+- **Daily News**: täglich, um 19:00 fertig im Chat, 30–60 s, Header `NEWS`.
+- **Erklärvideo**: Mi, Fr, So, um 17:00 fertig im Chat, 30–60 s, Header `WISSEN`.
+  - Themen z. B. BSI IT-Grundschutz, Phishing, Malware, NIS2, ISO 27001.
+
+Automatischer Lauf: Alle Schritte ohne Rückfrage durchziehen. Research nimmt seine Empfehlung.
+Am Ende `final.mp4` und `caption.md` mit SendUserFile in den Chat schicken.
+Die Folge auf `main` committen und pushen (ohne mp4).
 
 ## Technik
 - `template/pop.js`: Design-Bausteine (Sticker, Zähler, Checkliste, Illustrationen).
 - `template/lib.js`: Grundfunktionen.
 - `template/player.html?ep=episodes/<id>` lädt eine Folge.
-- `tools/vo_prepare.py`: Voiceover schneiden/straffen → `vo_final.wav` + `timeline.json` (Wort → Sekunde).
+- `tools/vo_prepare.py`: Voiceover schneiden/straffen → `vo_final.wav`, `timeline.json` (Wort → Sekunde), `captions.json` (Untertitel).
 - `tools/render.js <ep> preview|sheet|sfx|video`: Headless Chromium (Playwright), Canvas 1080×1920.
 - `tools/sound.py`: Musikbett + Effekte.
 - `tools/make_video.sh`: alles in einem Durchgang, Mix mit Ducking auf −14 LUFS.

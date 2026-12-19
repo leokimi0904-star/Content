@@ -94,15 +94,16 @@ function cardList(t,rows,{y0=470,dy=140,placeholders=null}={}){
   rows.forEach(([lab,ic,bad,t0,extra],i)=>{
     const k=eBack(prog(t,t0,t0+.3));if(k<=0)return;const y=y0+i*dy;
     ctx.save();ctx.translate((1-clamp(k))*-300,0);
+    const tip=bad===2;
     shadowBox(X,y,MAXW-20,112,18,bad?Q.white:'#ffe9e5',{lw:5,off:8});
     ctx.beginPath();ctx.arc(X+62,y+56,36,0,7);ctx.fillStyle=bad?Q.cream:'#f3f3f3';ctx.fill();ctx.lineWidth=4;ctx.strokeStyle=Q.ink;ctx.stroke();icon(ic,X+62,y+56);
-    txt(lab,X+122,y+72,{sz:fit(lab,48,560,800,F),w:800,f:F,col:bad?Q.ink:'#8b6b66'});
+    txt(lab,X+122,y+72,{sz:fit(lab,tip?44:48,560,800,F),w:800,f:F,col:bad?Q.ink:'#8b6b66'});
     const kb=eBack(prog(t,t0+.12,t0+.37));if(kb>0){ctx.save();ctx.translate(SAFE_R-82,y+56);ctx.scale(kb,kb);
-      ctx.beginPath();ctx.arc(0,0,34,0,7);ctx.fillStyle=bad?Q.red:Q.mint;ctx.fill();ctx.lineWidth=5;ctx.strokeStyle=Q.ink;ctx.stroke();
+      ctx.beginPath();ctx.arc(0,0,34,0,7);ctx.fillStyle=tip?Q.mint:bad?Q.red:Q.mint;ctx.fill();ctx.lineWidth=5;ctx.strokeStyle=Q.ink;ctx.stroke();
       ctx.strokeStyle=Q.white;ctx.lineWidth=7;ctx.lineCap='round';ctx.beginPath();
-      if(bad){ctx.moveTo(0,-14);ctx.lineTo(0,4);ctx.stroke();ctx.fillStyle=Q.white;ctx.beginPath();ctx.arc(0,15,4,0,7);ctx.fill();}
+      if(bad===1){ctx.moveTo(0,-14);ctx.lineTo(0,4);ctx.stroke();ctx.fillStyle=Q.white;ctx.beginPath();ctx.arc(0,15,4,0,7);ctx.fill();}
       else{ctx.moveTo(-12,0);ctx.lineTo(-3,10);ctx.lineTo(13,-10);ctx.stroke();}ctx.restore();}
-    if(extra)sticker(extra,X+380,y+86,t,t0+0.05,{sz:24,w:700,fill:bad?Q.yellow:Q.mint,pad:12,lw:3,off:4,rot:3});
+    if(extra)sticker(extra,X+380,y+86,t,t0+0.05,{sz:24,w:700,fill:bad===1?Q.yellow:Q.mint,pad:12,lw:3,off:4,rot:3});
     ctx.restore();});
 }
 // Folgen-Karte (Call to Action) mit Klick-Effekt
@@ -152,7 +153,8 @@ function ticket(x,y,s,rot,fill){ctx.save();ctx.translate(x,y);ctx.rotate(rot);ct
   ctx.setLineDash([6,6]);ctx.beginPath();ctx.moveTo(28,-h/2+6);ctx.lineTo(28,h/2-6);ctx.stroke();ctx.setLineDash([]);
   ctx.fillStyle=Q.ink;ctx.fillRect(-56,-16,60,8);ctx.fillRect(-56,0,40,8);
   ctx.beginPath();ctx.moveTo(42,-6);ctx.lineTo(58,0);ctx.lineTo(42,6);ctx.closePath();ctx.fill();ctx.restore();}
-// Kleine Symbole für cardList: person, phone, ticket, card, mail, lock, key, home, id
+// rows: [label, icon, bad, t0, extra]  bad: 1 = betroffen (rot !), 0 = nicht betroffen (grün, blass), 2 = Tipp (grün ✓)
+// Kleine Symbole für cardList: person, phone, ticket, card, mail, lock, key, home, id, box, bag, bookmark
 function icon(kind,x,y){ctx.save();ctx.translate(x,y);ctx.fillStyle=Q.ink;ctx.strokeStyle=Q.ink;ctx.lineWidth=5;ctx.lineJoin='round';
   if(kind==='person'){ctx.beginPath();ctx.arc(0,-10,12,0,7);ctx.fill();ctx.beginPath();ctx.roundRect(-18,6,36,22,[18,18,4,4]);ctx.fill();}
   if(kind==='phone'){ctx.beginPath();ctx.roundRect(-14,-24,28,48,6);ctx.stroke();ctx.fillRect(-5,15,10,4);}
@@ -162,6 +164,9 @@ function icon(kind,x,y){ctx.save();ctx.translate(x,y);ctx.fillStyle=Q.ink;ctx.st
   if(kind==='lock'){ctx.beginPath();ctx.arc(0,-8,11,Math.PI,0);ctx.stroke();ctx.fillRect(-16,-8,32,26);}
   if(kind==='key'){ctx.beginPath();ctx.arc(-10,0,10,0,7);ctx.stroke();ctx.fillRect(0,-3,24,6);ctx.fillRect(16,0,5,10);}
   if(kind==='home'){ctx.beginPath();ctx.moveTo(-20,-2);ctx.lineTo(0,-20);ctx.lineTo(20,-2);ctx.stroke();ctx.strokeRect(-14,-2,28,22);}
+  if(kind==='box'){ctx.strokeRect(-22,-12,44,32);ctx.beginPath();ctx.moveTo(-22,-12);ctx.lineTo(-14,-24);ctx.lineTo(14,-24);ctx.lineTo(22,-12);ctx.stroke();ctx.fillRect(-4,-12,8,14);}
+  if(kind==='bag'){ctx.beginPath();ctx.roundRect(-20,-10,40,34,4);ctx.stroke();ctx.beginPath();ctx.arc(0,-10,11,Math.PI,0);ctx.stroke();}
+  if(kind==='bookmark'){ctx.beginPath();ctx.moveTo(-16,-24);ctx.lineTo(16,-24);ctx.lineTo(16,24);ctx.lineTo(0,10);ctx.lineTo(-16,24);ctx.closePath();ctx.fill();}
   if(kind==='id'){ctx.beginPath();ctx.roundRect(-26,-17,52,34,5);ctx.stroke();ctx.beginPath();ctx.arc(-12,-2,6,0,7);ctx.fill();ctx.fillRect(2,-8,16,4);ctx.fillRect(2,2,12,4);}
   ctx.restore();}
 // Briefumschlag am Angelhaken (Phishing). Fällt ab t0 von oben ein und pendelt.
@@ -188,5 +193,124 @@ function laptop(x,y,t,tAlert,{label='GESPERRT'}={}){
     ctx.fillStyle=Q.red;ctx.fillRect(-7,-55,14,50);ctx.beginPath();ctx.arc(0,13,8,0,7);ctx.fill();ctx.restore();
     txt(label,0,80,{sz:fit(label,34,380,900,F),w:900,f:F,col:Q.white,align:'center',a:clamp(ka)});}
   shadowBox(-290,130,580,40,12,Q.steel,{lw:6,off:6});
+  ctx.restore();
+}
+
+
+// ============================================================================
+// Langes Format (30–60 s): Untertitel, Kapitel, weitere Illustrationen
+// ============================================================================
+// Untertitel im Sticker-Stil aus captions.json (WORDS). Gruppen à 2–4 Wörter, aktuelles Wort gelb.
+// Bühne für Szenen-Grafik: y 280–1250. Untertitel: y 1300–1500.
+let WORDS = [], CHUNKS = null;
+function buildChunks(){
+  CHUNKS=[];let cur=[];
+  WORDS.forEach((w,i)=>{cur.push(w);const nx=WORDS[i+1];
+    const chars=cur.map(c=>c.w).join(' ').length;
+    if(!nx||w.b||nx.s-w.e>0.3||cur.length>=4||chars+1+nx.w.length>24){CHUNKS.push(cur);cur=[];}});
+}
+function captions(t,{y=1310,sz=58,until=1e9}={}){
+  if(!WORDS.length||t>until)return;if(!CHUNKS)buildChunks();
+  let ci=-1;for(let i=0;i<CHUNKS.length;i++){if(t>=CHUNKS[i][0].s-0.08)ci=i;}
+  if(ci<0)return;const ch=CHUNKS[ci],nx=CHUNKS[ci+1];
+  const end=Math.min(nx?nx[0].s-0.08:1e9,ch[ch.length-1].e+0.7);if(t>end)return;
+  // Zeilen umbrechen, zentriert
+  const gap=16,lines=[[]];let lw=0;
+  ch.forEach(w=>{const bw=measure(w.w,sz,900,F)+40;if(lw+bw>MAXW&&lines[lines.length-1].length){lines.push([]);lw=0;}
+    lines[lines.length-1].push([w,bw]);lw+=bw+gap;});
+  lines.forEach((ln,li)=>{const tot=ln.reduce((a,[,bw])=>a+bw,0)+gap*(ln.length-1);let x=540-tot/2;
+    ln.forEach(([w,bw],k)=>{const kk=eBack(prog(t,w.s-0.06,w.s+0.14));if(kk>0){
+      const cur=t>=w.s-0.06&&t<w.e+0.05,bh=sz*1.3;
+      ctx.save();ctx.translate(x+bw/2,y+li*(bh+18)+bh/2);ctx.rotate(((hash(w.s*13)-.5)*4)*Math.PI/180);ctx.scale(kk,kk);
+      shadowBox(-bw/2,-bh/2,bw,bh,12,cur?Q.yellow:Q.white,{lw:5,off:6});
+      txt(w.w,0,sz*0.36,{sz,w:900,f:F,col:Q.ink,align:'center'});ctx.restore();}
+      x+=bw+gap;});});
+}
+// Kapitel-Nummer für Erklärvideos: runder Button "1" + Titel-Sticker
+function chapter(n,label,x,y,t,t0,{fill=Q.yellow}={}){
+  const k=eBack(prog(t,t0,t0+.3));if(k<=0)return;
+  ctx.save();ctx.translate(x+60,y+60);ctx.scale(k,k);ctx.rotate(-0.08);
+  ctx.beginPath();ctx.arc(8,8,60,0,7);ctx.fillStyle=Q.ink;ctx.fill();
+  ctx.beginPath();ctx.arc(0,0,60,0,7);ctx.fillStyle=Q.ink;ctx.fill();ctx.beginPath();ctx.arc(0,0,52,0,7);ctx.fillStyle=fill;ctx.fill();
+  txt(String(n),0,26,{sz:76,w:900,f:F,col:Q.ink,align:'center'});ctx.restore();
+  if(label)sticker(label,x+150,y+18,t,t0+0.12,{sz:fit(label,64,MAXW-170,900,F),w:900,fill:Q.white,rot:-2,lw:6,off:9});
+}
+// Einkaufstüte (Online-Shop), Beschriftung als Sticker
+function shopBag(x,y,s,t,{fill=Q.pink,label=''}={}){
+  ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.rotate(0.04*Math.sin(t*2.2));
+  ctx.lineWidth=7;ctx.strokeStyle=Q.ink;ctx.beginPath();ctx.arc(0,-95,52,Math.PI,0);ctx.stroke();
+  shadowBox(-120,-95,240,230,18,fill,{lw:7,off:12});
+  ctx.fillStyle=Q.ink;ctx.beginPath();ctx.arc(-52,-60,9,0,7);ctx.arc(52,-60,9,0,7);ctx.fill();
+  if(label){const sz=fit(label,40,210,900,F);txt(label,0,50,{sz,w:900,f:F,col:Q.ink,align:'center'});}
+  ctx.restore();
+}
+// Datenbank (Kundendaten), bekommt ab tHit ein Warnsymbol und wackelt
+function database(x,y,t,tHit,{fill=Q.white}={}){
+  const hit=prog(t,tHit,tHit+.3),sh=hit>0&&hit<1?Math.sin(t*60)*6:0;
+  ctx.save();ctx.translate(x+sh,y);ctx.lineWidth=7;ctx.strokeStyle=Q.ink;
+  for(let i=2;i>=0;i--){const yy=i*90;
+    ctx.fillStyle=Q.ink;ctx.beginPath();ctx.ellipse(10,yy+70+10,170,45,0,0,7);ctx.fill();
+    ctx.fillStyle=i===0&&hit>0?'#ffe1dc':fill;ctx.fillRect(-170,yy,340,70);
+    ctx.beginPath();ctx.moveTo(-170,yy);ctx.lineTo(-170,yy+70);ctx.ellipse(0,yy+70,170,45,0,Math.PI,0,true);ctx.lineTo(170,yy);ctx.stroke();
+    ctx.beginPath();ctx.ellipse(0,yy+70,170,45,0,0,Math.PI);ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.ellipse(0,yy,170,45,0,0,7);ctx.fill();ctx.stroke();
+    ctx.fillStyle=Q.mint;ctx.beginPath();ctx.arc(120,yy+48,9,0,7);ctx.fill();}
+  const k=eBack(hit);if(k>0){ctx.save();ctx.translate(150,-40);ctx.scale(k,k);
+    ctx.fillStyle=Q.red;ctx.strokeStyle=Q.ink;ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(0,-60);ctx.lineTo(62,48);ctx.lineTo(-62,48);ctx.closePath();ctx.fill();ctx.stroke();
+    txt('!',0,36,{sz:72,w:900,f:F,col:Q.white,align:'center'});ctx.restore();}
+  ctx.restore();
+}
+// Wecker (Zeitdruck), klingelt ab t0
+function alarmClock(x,y,t,t0){
+  const ring=t>t0?Math.sin(t*45)*0.12*Math.exp(-Math.max(0,t-t0-1.2)):0;
+  ctx.save();ctx.translate(x,y);ctx.rotate(ring);ctx.lineWidth=8;ctx.strokeStyle=Q.ink;
+  [[-95,-120],[95,-120]].forEach(([a,b])=>{ctx.beginPath();ctx.arc(a,b,48,0,7);ctx.fillStyle=Q.red;ctx.fill();ctx.stroke();});
+  ctx.beginPath();ctx.arc(10,10,160,0,7);ctx.fillStyle=Q.ink;ctx.fill();
+  ctx.beginPath();ctx.arc(0,0,160,0,7);ctx.fillStyle=Q.white;ctx.fill();ctx.stroke();
+  ctx.lineCap='round';const a=t*0.6;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-110);ctx.stroke();
+  ctx.lineWidth=10;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.cos(a)*80,Math.sin(a)*80);ctx.stroke();
+  ctx.fillStyle=Q.ink;ctx.beginPath();ctx.arc(0,0,14,0,7);ctx.fill();
+  if(t>t0){ctx.globalAlpha*=0.8;ctx.lineWidth=7;[[-200,-60,-240,-90],[200,-60,240,-90],[-210,40,-255,40],[210,40,255,40]].forEach(([a,b,c,d])=>{ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(c,d);ctx.stroke();});}
+  ctx.restore();
+}
+// Push-Benachrichtigung (Handy) – rutscht ab t0 von oben herein
+function notification(x,y,t,t0,{title='Ihre Bank',text='Ihr Konto wird gesperrt!',fill=Q.white,accent=Q.red}={}){
+  const k=eOut(prog(t,t0,t0+.35));if(k<=0)return;
+  ctx.save();ctx.translate(x,y-(1-k)*160);ctx.globalAlpha*=k;
+  shadowBox(0,0,MAXW-20,150,28,fill,{lw:6,off:9});
+  ctx.beginPath();ctx.roundRect(28,30,90,90,20);ctx.fillStyle=accent;ctx.fill();ctx.lineWidth=5;ctx.strokeStyle=Q.ink;ctx.stroke();
+  txt('!',73,98,{sz:62,w:900,f:F,col:Q.white,align:'center'});
+  txt(title,142,66,{sz:30,w:700,f:F,col:'#555'});
+  txt(text,142,114,{sz:fit(text,42,MAXW-190,800,F),w:800,f:F,col:Q.ink});
+  ctx.restore();
+}
+// Mail-Ansicht mit Absender, Betreff und Textzeilen. mark: Index der Zeile, die ab tMark markiert wird
+function mailView(x,y,t,t0,{from='service@meine-bank.de',subject='Wichtige Mitteilung',lines=[],mark=-1,tMark=1e9}={}){
+  const k=eBack(prog(t,t0,t0+.35));if(k<=0)return;const w=MAXW-20,h=150+lines.length*70;
+  ctx.save();ctx.translate(x+w/2,y+h/2);ctx.scale(k,k);ctx.translate(-w/2,-h/2);
+  shadowBox(0,0,w,h,24,Q.white,{lw:7,off:12});
+  ctx.fillStyle='#eef1f7';ctx.beginPath();ctx.roundRect(4,4,w-8,110,[20,20,0,0]);ctx.fill();
+  ctx.strokeStyle=Q.ink;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(0,114);ctx.lineTo(w,114);ctx.stroke();
+  txt('Von: '+from,32,48,{sz:fit('Von: '+from,30,w-60,600,F),w:600,f:F,col:'#555'});
+  txt(subject,32,94,{sz:fit(subject,36,w-60,800,F),w:800,f:F,col:Q.ink});
+  lines.forEach((ln,i)=>{const yy=150+i*70;
+    if(i===mark){const km=eOut(prog(t,tMark,tMark+.4));if(km>0){ctx.fillStyle='rgba(255,212,59,0.85)';ctx.fillRect(24,yy-10,(measure(ln,36,700,F)+20)*km,58);}}
+    txt(ln,32,yy+32,{sz:36,w:700,f:F,col:Q.ink});});
+  ctx.restore();
+}
+// Adressleiste: zeigt eine Web-Adresse; ab tBad wird die Stelle [a,b) als Fälschung markiert (Lupe + rot)
+function urlBar(x,y,t,t0,{url='meine-bnak.de/login',bad=[7,10],tBad=1e9}={}){
+  const k=eBack(prog(t,t0,t0+.35));if(k<=0)return;const w=MAXW-20,h=120,sz=50;
+  ctx.save();ctx.translate(x+w/2,y+h/2);ctx.scale(k,k);ctx.translate(-w/2,-h/2);
+  shadowBox(0,0,w,h,60,Q.white,{lw:7,off:10});
+  icon('lock',62,62);
+  const pre=url.slice(0,bad[0]),mid=url.slice(bad[0],bad[1]),post=url.slice(bad[1]);
+  const x0=112,w1=measure(pre,sz,700,F),w2=measure(mid,sz,700,F);
+  const kb=eOut(prog(t,tBad,tBad+.3));
+  if(kb>0){ctx.fillStyle=`rgba(255,59,48,${0.25*kb})`;ctx.fillRect(x0+w1-4,22,w2+8,76);}
+  txt(pre,x0,78,{sz,w:700,f:F,col:Q.ink});txt(mid,x0+w1,78,{sz,w:900,f:F,col:kb>0.5?Q.red:Q.ink});txt(post,x0+w1+w2,78,{sz,w:700,f:F,col:Q.ink});
+  if(kb>0){const cx=x0+w1+w2/2,cy=60,r=w2/2+34,s=0.6+0.4*eBack(kb);ctx.save();ctx.translate(cx,cy);ctx.scale(s,s);
+    ctx.lineWidth=12;ctx.strokeStyle=Q.ink;ctx.lineCap='round';const d=r*0.72;ctx.beginPath();ctx.moveTo(d,d);ctx.lineTo(d+60,d+60);ctx.stroke();
+    ctx.lineWidth=8;ctx.strokeStyle=Q.red;ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.stroke();ctx.restore();}
   ctx.restore();
 }

@@ -1,0 +1,560 @@
+[
+{
+"text": "[excited]",
+"type": "word",
+"start": 0,
+"end": 0.067
+},
+{
+"text": "Datenleck",
+"type": "word",
+"start": 0.08,
+"end": 0.64
+},
+{
+"text": "bei",
+"type": "word",
+"start": 0.72,
+"end": 0.8
+},
+{
+"text": "Douglas",
+"type": "word",
+"start": 0.88,
+"end": 1.44
+},
+{
+"text": "–",
+"type": "word",
+"start": 1.68,
+"end": 1.72
+},
+{
+"text": "und",
+"type": "word",
+"start": 1.76,
+"end": 1.92
+},
+{
+"text": "auch",
+"type": "word",
+"start": 2,
+"end": 2.16
+},
+{
+"text": "bei",
+"type": "word",
+"start": 2.2,
+"end": 2.24
+},
+{
+"text": "Flaconi!",
+"type": "word",
+"start": 2.32,
+"end": 3
+},
+{
+"text": "[serious]",
+"type": "word",
+"start": 3.04,
+"end": 3.48
+},
+{
+"text": "Bei",
+"type": "word",
+"start": 3.52,
+"end": 3.6
+},
+{
+"text": "Douglas",
+"type": "word",
+"start": 3.68,
+"end": 4.16
+},
+{
+"text": "haben",
+"type": "word",
+"start": 4.24,
+"end": 4.48
+},
+{
+"text": "Unbekannte",
+"type": "word",
+"start": 4.56,
+"end": 5.04
+},
+{
+"text": "auf",
+"type": "word",
+"start": 5.12,
+"end": 5.2
+},
+{
+"text": "die",
+"type": "word",
+"start": 5.28,
+"end": 5.36
+},
+{
+"text": "Kundendatenplattform",
+"type": "word",
+"start": 5.44,
+"end": 6.48
+},
+{
+"text": "zugegriffen.",
+"type": "word",
+"start": 6.52,
+"end": 7.44
+},
+{
+"text": "Betroffen",
+"type": "word",
+"start": 7.52,
+"end": 7.92
+},
+{
+"text": "sind",
+"type": "word",
+"start": 7.96,
+"end": 8.16
+},
+{
+"text": "mehrere",
+"type": "word",
+"start": 8.24,
+"end": 8.64
+},
+{
+"text": "Länder,",
+"type": "word",
+"start": 8.68,
+"end": 9.28
+},
+{
+"text": "auch",
+"type": "word",
+"start": 9.32,
+"end": 9.52
+},
+{
+"text": "Deutschland.",
+"type": "word",
+"start": 9.6,
+"end": 10.4
+},
+{
+"text": "Möglicherweise",
+"type": "word",
+"start": 10.48,
+"end": 11.12
+},
+{
+"text": "abgeflossen:",
+"type": "word",
+"start": 11.2,
+"end": 12.16
+},
+{
+"text": "Namen,",
+"type": "word",
+"start": 12.293,
+"end": 12.72
+},
+{
+"text": "Kontaktdaten",
+"type": "word",
+"start": 12.8,
+"end": 13.6
+},
+{
+"text": "und",
+"type": "word",
+"start": 13.68,
+"end": 13.76
+},
+{
+"text": "weitere",
+"type": "word",
+"start": 13.84,
+"end": 14.16
+},
+{
+"text": "Profildaten.",
+"type": "word",
+"start": 14.24,
+"end": 15.28
+},
+{
+"text": "Zahlungsdaten",
+"type": "word",
+"start": 15.36,
+"end": 16.08
+},
+{
+"text": "laut",
+"type": "word",
+"start": 16.16,
+"end": 16.32
+},
+{
+"text": "Douglas",
+"type": "word",
+"start": 16.4,
+"end": 16.8
+},
+{
+"text": "nicht.",
+"type": "word",
+"start": 16.84,
+"end": 17.44
+},
+{
+"text": "Wie",
+"type": "word",
+"start": 17.56,
+"end": 17.68
+},
+{
+"text": "viele",
+"type": "word",
+"start": 17.76,
+"end": 17.92
+},
+{
+"text": "Kunden",
+"type": "word",
+"start": 18,
+"end": 18.16
+},
+{
+"text": "betroffen",
+"type": "word",
+"start": 18.2,
+"end": 18.64
+},
+{
+"text": "sind,",
+"type": "word",
+"start": 18.72,
+"end": 19.013
+},
+{
+"text": "ist",
+"type": "word",
+"start": 19.067,
+"end": 19.12
+},
+{
+"text": "noch",
+"type": "word",
+"start": 19.2,
+"end": 19.36
+},
+{
+"text": "unklar.",
+"type": "word",
+"start": 19.48,
+"end": 20.133
+},
+{
+"text": "Bei",
+"type": "word",
+"start": 20.187,
+"end": 20.24
+},
+{
+"text": "Flaconi",
+"type": "word",
+"start": 20.28,
+"end": 20.88
+},
+{
+"text": "lief",
+"type": "word",
+"start": 20.96,
+"end": 21.12
+},
+{
+"text": "der",
+"type": "word",
+"start": 21.2,
+"end": 21.28
+},
+{
+"text": "Angriff",
+"type": "word",
+"start": 21.36,
+"end": 21.68
+},
+{
+"text": "über",
+"type": "word",
+"start": 21.76,
+"end": 21.84
+},
+{
+"text": "einen",
+"type": "word",
+"start": 21.92,
+"end": 22.08
+},
+{
+"text": "Dienstleister.",
+"type": "word",
+"start": 22.16,
+"end": 23.147
+},
+{
+"text": "Dort",
+"type": "word",
+"start": 23.173,
+"end": 23.36
+},
+{
+"text": "geht",
+"type": "word",
+"start": 23.44,
+"end": 23.52
+},
+{
+"text": "es",
+"type": "word",
+"start": 23.6,
+"end": 23.68
+},
+{
+"text": "um",
+"type": "word",
+"start": 23.76,
+"end": 23.84
+},
+{
+"text": "E-Mail-Adressen,",
+"type": "word",
+"start": 23.92,
+"end": 24.88
+},
+{
+"text": "Namen",
+"type": "word",
+"start": 25.013,
+"end": 25.28
+},
+{
+"text": "und",
+"type": "word",
+"start": 25.36,
+"end": 25.52
+},
+{
+"text": "Bestelldetails.",
+"type": "word",
+"start": 25.64,
+"end": 26.72
+},
+{
+"text": "[warmly]",
+"type": "word",
+"start": 26.731,
+"end": 26.777
+},
+{
+"text": "Heißt",
+"type": "word",
+"start": 26.789,
+"end": 27
+},
+{
+"text": "für",
+"type": "word",
+"start": 27.04,
+"end": 27.12
+},
+{
+"text": "dich:",
+"type": "word",
+"start": 27.2,
+"end": 27.68
+},
+{
+"text": "Rechne",
+"type": "word",
+"start": 27.76,
+"end": 28.08
+},
+{
+"text": "mit",
+"type": "word",
+"start": 28.16,
+"end": 28.24
+},
+{
+"text": "Phishing-Mails,",
+"type": "word",
+"start": 28.32,
+"end": 29.04
+},
+{
+"text": "die",
+"type": "word",
+"start": 29.12,
+"end": 29.2
+},
+{
+"text": "deine",
+"type": "word",
+"start": 29.24,
+"end": 29.52
+},
+{
+"text": "echte",
+"type": "word",
+"start": 29.6,
+"end": 29.84
+},
+{
+"text": "Bestellung",
+"type": "word",
+"start": 29.96,
+"end": 30.32
+},
+{
+"text": "kennen.",
+"type": "word",
+"start": 30.4,
+"end": 30.88
+},
+{
+"text": "Klick",
+"type": "word",
+"start": 30.96,
+"end": 31.2
+},
+{
+"text": "keine",
+"type": "word",
+"start": 31.28,
+"end": 31.6
+},
+{
+"text": "Links,",
+"type": "word",
+"start": 31.68,
+"end": 32.24
+},
+{
+"text": "log",
+"type": "word",
+"start": 32.36,
+"end": 32.48
+},
+{
+"text": "dich",
+"type": "word",
+"start": 32.56,
+"end": 32.72
+},
+{
+"text": "nur",
+"type": "word",
+"start": 32.76,
+"end": 32.96
+},
+{
+"text": "direkt",
+"type": "word",
+"start": 33.08,
+"end": 33.36
+},
+{
+"text": "in",
+"type": "word",
+"start": 33.44,
+"end": 33.52
+},
+{
+"text": "der",
+"type": "word",
+"start": 33.56,
+"end": 33.6
+},
+{
+"text": "App",
+"type": "word",
+"start": 33.68,
+"end": 33.84
+},
+{
+"text": "ein.",
+"type": "word",
+"start": 33.92,
+"end": 34.4
+},
+{
+"text": "Und",
+"type": "word",
+"start": 34.56,
+"end": 34.72
+},
+{
+"text": "nutzt",
+"type": "word",
+"start": 34.88,
+"end": 35.04
+},
+{
+"text": "du",
+"type": "word",
+"start": 35.12,
+"end": 35.2
+},
+{
+"text": "dein",
+"type": "word",
+"start": 35.24,
+"end": 35.36
+},
+{
+"text": "Douglas-Passwort",
+"type": "word",
+"start": 35.44,
+"end": 36.16
+},
+{
+"text": "auch",
+"type": "word",
+"start": 36.2,
+"end": 36.32
+},
+{
+"text": "woanders?",
+"type": "word",
+"start": 36.4,
+"end": 37.2
+},
+{
+"text": "Dann",
+"type": "word",
+"start": 37.28,
+"end": 37.44
+},
+{
+"text": "ändere",
+"type": "word",
+"start": 37.56,
+"end": 37.84
+},
+{
+"text": "es",
+"type": "word",
+"start": 37.96,
+"end": 38.08
+},
+{
+"text": "jetzt!",
+"type": "word",
+"start": 38.2,
+"end": 38.8
+}
+]

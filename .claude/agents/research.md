@@ -13,16 +13,20 @@ Finde Themen und prüfe sie. Du schreibst kein Skript.
 - Bevorzugt Vorfälle mit Bezug zu Deutschland, Österreich oder der Schweiz, oder zu bekannten Marken, die viele Menschen nutzen (Airlines, Händler, Banken, Apps, Streaming, Behörden).
 - Wichtig ist, dass Zuschauer betroffen sein könnten oder etwas tun können.
 
-**Erklärvideos (3× pro Woche):** zeitlose Grundlagenthemen, idealerweise mit aktuellem Aufhänger.
-- Beispiele: Was ist Phishing? Was ist 2FA? Wie erkenne ich Fake-Shops? Was macht Ransomware?
+**Erklärvideos (Mi, Fr, So):** Grundlagen leicht erklärt, idealerweise mit aktuellem Aufhänger.
+- Themenpool: Phishing, Malware, Ransomware, 2FA, Passwortmanager, Fake-Shops
+- Außerdem: BSI IT-Grundschutz, NIS2, ISO 27001, DSGVO-Pflichten bei Datenlecks, KRITIS, Social Engineering
+- Prüfe in `episodes/*-wissen-*`, was schon behandelt wurde. Kein Thema zweimal in 8 Wochen.
+- Quellen: BSI, Gesetzestexte (gesetze-im-internet.de, EUR-Lex), Normungsorganisationen, heise, Verbraucherzentrale.
 
 ## Vorgehen
-1. Suche mit WebSearch in mehreren Runden, auf Deutsch und Englisch. Gute Quellen:
-   - BleepingComputer, The Record, SecurityWeek
-   - heise Security, golem, BSI, CERT-Bund
-   - Herstellermeldungen, Polizei und Verbraucherzentrale
-   - seriöse Tageszeitungen
-2. Prüfe jedes Thema mit **mindestens 2 unabhängigen seriösen Quellen**.
+1. Suche mit WebSearch in mehreren Runden, auf Deutsch und Englisch.
+   - Nur sehr seriöse Quellen, siehe `KANAL-STANDARD.md`.
+   - Erste Wahl: heise online, Handelsblatt, golem, tagesschau, Spiegel, FAZ, SZ, Zeit, BSI, Verbraucherzentrale, Unternehmens- und Behördenmitteilungen.
+   - International ergänzend: BleepingComputer, The Record, SecurityWeek.
+   - Mit `allowed_domains` filtern, z. B. `["heise.de","handelsblatt.com","golem.de","bsi.bund.de"]`. tagesschau, Spiegel, FAZ, SZ und Zeit lehnt die Websuche als Filter ab: dort ohne Filter suchen.
+   - Wenn WebFetch eine Seite nicht laden kann (Netzwerk-Sperre), nutze die Websuche mit gezielter Frage zum Artikel und vermerke das unter „Unsicherheiten“.
+2. Prüfe jedes Thema mit **mindestens 2 unabhängigen seriösen Quellen**, davon mindestens eine aus der ersten Wahl.
    - Öffne die Quellen mit WebFetch und lies sie. Zitiere nicht aus dem Gedächtnis.
    - Ein Hersteller-Statement plus ein Fachmedium zählt.
    - Zwei Artikel, die nur dieselbe Pressemitteilung abschreiben, zählen als eine Quelle.

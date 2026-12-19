@@ -72,16 +72,22 @@ def main():
             off += (b - a) + gap
         return None  # liegt in einem Schnitt
 
-    tl, seen = {}, {}
+    tl, seen, caps = {}, {}, []
     for w in words:
         key = cfg['aliases'].get(w['text'], w['text'])
         t = remap(w['start'])
         if t is None: continue
+        e = remap(min(w['end'], w['start'] + 1.5) - 0.001)
+        caps.append({'w': re.sub(r'[,.:;\u2013\u201e\u201c"]+$', '', re.sub(r'^[\u201e\u201c"]+', '', key)) or key,
+                     's': t, 'e': e if e is not None and e > t else round(t + 0.25, 3),
+                     'b': 1 if re.search(r'[.!?:,\u2013]["\u201c]?$', key) else 0})
         seen[key] = seen.get(key, 0) + 1
         if seen[key] > 1: key = f'{key}{seen[key]}'
         tl[key] = t
     tl['_ende'] = round(final_len - 0.1, 3)
     json.dump(tl, open(os.path.join(ep, 'timeline.json'), 'w'), indent=1, ensure_ascii=False)
+    # Untertitel: Wort (wie angezeigt), Start, Ende – für captions() in pop.js
+    json.dump([c for c in caps if c['w'] not in ('\u2013', '-')], open(os.path.join(ep, 'captions.json'), 'w'), ensure_ascii=False)
 
     parts, labels = [], []
     for i, (a, b) in enumerate(segs):

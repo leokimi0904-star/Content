@@ -15,21 +15,23 @@ Lies zuerst:
 `episodes/JJJJ-MM-TT-<stichwort>/` (Kleinbuchstaben, Bindestriche), darin `script.md` und `caption.md`.
 
 ## Voiceover-Text
-**Daily News (15 s):** höchstens 35 Wörter, eher 30. Lieber kürzer, weil der Schnitt nur bis Tempo ×1,10 straffen kann.
-
-Aufbau in 5 Szenen:
+**Daily News (30–60 s, 70–130 Wörter, ideal ca. 95):**
+Vorbild ist `episodes/2026-12-19-douglas-flaconi/`. Aufbau in 5–7 Szenen:
 - **A Hook (0–2 s):** „Eilmeldung“ oder eine überraschende Aussage plus Marke.
 - **B Was ist passiert:** ein Satz.
 - **C Zahl:** wie viele Menschen betroffen sind.
 - **D Welche Daten:** Aufzählung, die sich gut als Checkliste zeigen lässt.
-- **E Schutz-Tipp (Pflicht):** an „dich“ gerichtet, endet mit Ausrufezeichen.
+- **(optional) Zusatz:** zweites Unternehmen, Hintergrund, was noch unklar ist.
+- **Schutz-Tipp (Pflicht):** an „dich“ gerichtet, 2–3 konkrete Schritte, endet mit Ausrufezeichen.
 
-**Erklärvideo (30–45 s, 70–100 Wörter):**
+**Erklärvideo (30–60 s, 80–130 Wörter, ideal ca. 100):**
+Vorbild ist `episodes/2026-12-19-wissen-phishing/`. Aufbau:
 - Hook-Frage
-- Alltagsbeispiel
-- Erklärung in 2–3 Schritten
-- „So schützt du dich“
-- Call to Action
+- Definition in einem Satz
+- 3–4 nummerierte Kapitel („Eins: …“, „Zwei: …“), die im Bild als Kapitel 1–4 erscheinen
+- „Im Zweifel …“-Tipp
+- „Speicher dir das Video …“
+- Ordnername: `episodes/JJJJ-MM-TT-wissen-<thema>/`
 
 Stil:
 - Du-Form, kurze Hauptsätze, keine Fachbegriffe ohne Erklärung, keine Füllwörter.
@@ -48,13 +50,13 @@ Aussprache:
 ## Szenenplan
 Erstelle eine Tabelle mit den Spalten Szene | gesprochener Text | Bild | Hintergrundfarbe.
 - **Bild:** welche Sticker (Wort für Wort, Schlüsselwörter farbig), welche Illustration, welche Datenbausteine.
-- **Hintergrundfarben** nacheinander: gelb, blau, creme, koralle, gelb.
+- **Hintergrundfarben** nacheinander: gelb, blau, koralle, creme, blau, mint, gelb.
 
 Verfügbare Bausteine aus `template/pop.js`, nichts Unmögliches verlangen:
-- Sticker, großer Titel-Sticker, kleiner Hinweis-Sticker
+- Sticker, großer Titel-Sticker, kleiner Hinweis-Sticker, Untertitel (automatisch), Kapitel-Nummer
 - Zähler, Icon-Raster, Checkliste mit roten oder grünen Markern, Folgen-Karte
-- Illustrationen: Flugzeug, fallende Datenkarten, Schloss (springt auf), Tickets, Mail am Angelhaken, Laptop mit Warnung
-- Icons: person, phone, ticket, card, mail, lock, key, home, id
+- Illustrationen: Flugzeug, fallende Datenkarten, Schloss (springt auf), Tickets, Mail am Angelhaken, Laptop mit Warnung, Einkaufstüte, Datenbank, Wecker, Push-Nachricht, Mail-Ansicht mit markierter Zeile, Adressleiste mit Lupe
+- Icons: person, phone, ticket, card, mail, lock, key, home, id, box, bag, bookmark
 
 Neue Illustrationen sind möglich, dann kurz beschreiben (flach, dicke Kontur).
 

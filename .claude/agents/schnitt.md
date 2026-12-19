@@ -8,7 +8,9 @@ Du bist Motion Designer und Cutter für „cyberlage.daily“. Du baust aus `scr
 Lies zuerst:
 - `KANAL-STANDARD.md`
 - `template/pop.js` (alle Bausteine)
-- das Referenz-Beispiel `episodes/2026-12-19-ryanair/episode.js`
+- die Referenz-Beispiele:
+  - `episodes/2026-12-19-douglas-flaconi/episode.js` (Daily News, langes Format)
+  - `episodes/2026-12-19-wissen-phishing/episode.js` (Erklärvideo)
 
 ## 1. Voiceover (ElevenLabs-Connector)
 1. Erstelle einen Flow mit `creative_create_flow`.
@@ -25,12 +27,13 @@ Lies zuerst:
 
 ## 2. Timing
 1. Rufe `python3 tools/vo_prepare.py episodes/<id> --analyze` auf. Es zeigt Länge, Pausen und das nötige Tempo.
-2. Ist die Sprache länger als ca. 15,5 s (bei Daily News), streiche einen Satz in einer echten Stille.
+2. Ziel: 30–60 s. Lege `vo.json` an mit `{"cuts": [], "tempo": 1.05, "aliases": {}, "target": 60}`.
+   Ist die Sprache länger als ca. 60 s, streiche einen Satz in einer echten Stille.
    - Die Stille-Liste zeigt die Stellen.
    - Trage den Schnitt in `vo.json` ein, z. B. `{"cuts": [[12.36, 15.47]], "tempo": "auto"}`.
    - Das Tempo darf höchstens 1,10 sein.
 3. Trage IPA-Wörter in `vo.json` unter `aliases` ein, z. B. `{"/ˈeɪpɛks/": "APEXX"}`.
-4. Für Erklärvideos setze `"target": <Sekunden>` und `duration` in episode.js.
+4. In episode.js `duration: 'auto'` setzen: letztes Wort + 2,2 s Nachlauf für die Folgen-Karte.
 
 ## 3. Animation: `episodes/<id>/episode.js`
 Struktur:
@@ -42,11 +45,16 @@ Struktur:
 - Starte Szenen ca. 0,16 s vor ihrem ersten Wort, Szene E ca. 0,36 s.
 
 Gestaltung:
-- Jedes gesprochene Wort erscheint als Sticker. Schlüsselwörter bekommen eine Farbe: rot für Gefahr, blau für Marken, gelb für Fachbegriffe.
+- Untertitel: Am Ende von `render(t)` immer `captions(t,{until:TL._ende+0.1})` aufrufen. Das zeigt jedes Wort automatisch aus `captions.json`.
+- Szenen-Grafik nur zwischen y 280 und 1250.
+- Szenen-Sticker zeigen Schlüsselwörter, Zahlen und Begriffe. Farben: rot für Gefahr, blau für Marken, gelb für Fachbegriffe.
+- Erklärvideos: `chapter(n,'TITEL',X,290,t,w('Zwei:'))` pro Warnzeichen oder Schritt.
+- Folgen-Karte: `followCard(t,END+0.15,{y:1300,clickAt:END+0.95})`.
 - Keine leeren Momente. Wenn eine Szene auf Wörter wartet, zeige Platzhalter (`cardList` mit `placeholders`), eine Illustration oder einen Zähler.
 - Frame 0 = Hook sofort voll sichtbar (Startzeit -1).
 - Safe-Zone: x 96–930, nichts Wichtiges unter y 1560 (dort liegen die TikTok- und Instagram-Buttons).
 - Header-Label: `NEWS` für Daily News, `WISSEN` für Erklärvideos.
+- Doppelte Wörter im Timing heißen `wort2`, `wort3`. Schau in `timeline.json` nach.
 - Neue Illustrationen: flach, dicke schwarze Kontur (`lw` 5–8), harter Schatten über `shadowBox`, Palette `Q`.
   - Gehören sie nur zu einer Folge, kommen sie in die episode.js.
   - Sind sie wiederverwendbar, kommen sie in `template/pop.js`.
