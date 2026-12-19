@@ -3,7 +3,7 @@
 ## Zeitplan (Video liegt fertig im Chat, gepostet wird vom Kanalbetreiber)
 | Format | Wann fertig | Tage | Länge |
 |---|---|---|---|
-| Daily News | 19:00 | täglich | 30–60 s |
+| Daily News: 5 Meldungen im Überblick | 19:00 | täglich | 45–60 s |
 | Erklärvideo (WISSEN) | 17:00 | Mi, Fr, So | 30–60 s |
 
 Zeitzone Europe/Berlin. Die Produktion startet ca. 75 Minuten vorher.
@@ -14,7 +14,9 @@ Zeitzone Europe/Berlin. Die Produktion startet ca. 75 Minuten vorher.
 
 ## Design: „Pop“ (freigegeben)
 - Bausteine: `template/pop.js`. Beispiele:
-  - langes Format: `episodes/2026-12-19-douglas-flaconi/` (News) und `episodes/2026-12-19-wissen-phishing/` (Erklärvideo)
+  - Daily News (5 Meldungen): `episodes/2026-12-19-news/`
+  - Erklärvideo: `episodes/2026-12-19-wissen-phishing/`
+  - Einzelthema, langes Format: `episodes/2026-12-19-douglas-flaconi/`
   - 15-s-Pilot: `episodes/2026-12-19-ryanair/`
 - Farbflächen je Szene (gelb, blau, koralle, creme, blau, mint, gelb), Farbwischer als Übergang
 - Dicke schwarze Konturen, harte Schatten, Schrift Rubik 800/900
@@ -23,7 +25,11 @@ Zeitzone Europe/Berlin. Die Produktion startet ca. 75 Minuten vorher.
   - Untertitel Wort für Wort darunter (y ≈ 1310, aktuelles Wort gelb, `captions()`)
   - Szenen-Sticker zeigen Schlüsselwörter, nicht den ganzen Satz
 - Erklärvideos: Header `WISSEN`, nummerierte Kapitel (`chapter()`), am Ende „Video speichern!“
-- Daily News: Header `NEWS`, Quelle in Szene A klein im Bild
+- Daily News:
+  - Header `NEWS`
+  - Intro mit Datum, „5 CYBER-NEWS“ und den 5 Schlagzeilen ab Frame 0
+  - Danach je Meldung eine Szene: Fortschrittspunkte, Nummer und Titel (`newsHead`), eine Illustration, höchstens 3 kurze Fakten-Sticker, Quellen klein
+  - Zum Schluss „Tipp des Tages“ und die Folgen-Karte
 - Frame 0 muss als Vorschaubild funktionieren (Hook sofort lesbar)
 - Safe-Zone: Inhalt zwischen x 96–930, nichts Wichtiges unter y ≈ 1560
 - Ende: Folgen-Karte nach dem letzten Wort, ca. 2 s Nachlauf
@@ -33,9 +39,9 @@ Zeitzone Europe/Berlin. Die Produktion startet ca. 75 Minuten vorher.
 - Modell `eleven_v4`, 1 Take pro Folge
 - Tags: [excited] Hook, [serious] Fakten, [warmly] Tipp
 - Schwierige Namen per IPA, z. B. APEXX → /ˈeɪpɛks/
-- Länge:
-  - 30–60 s ≈ 70–130 Wörter (Jan spricht ca. 2,5 Wörter/s)
-  - Im Schnitt Tempo ×1,05
+- Länge (Jan spricht ca. 2,1 Wörter/s, im Schnitt schneller gemacht):
+  - Daily News: 100–125 Wörter, Tempo ×1,08 → ca. 45–55 s
+  - Erklärvideo: 80–120 Wörter, Tempo ×1,05
 - Kosten: ca. 300–450 Credits pro Folge. Starter-Plan mit 32.300 Credits/Monat reicht für ca. 43 Folgen.
 - Musikbett leise darunter, mit Ducking
 

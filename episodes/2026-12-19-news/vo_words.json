@@ -1,0 +1,650 @@
+[
+{
+"text": "[excited]",
+"type": "word",
+"start": 0,
+"end": 0.067
+},
+{
+"text": "Deine",
+"type": "word",
+"start": 0.08,
+"end": 0.32
+},
+{
+"text": "Cyber-News",
+"type": "word",
+"start": 0.4,
+"end": 0.96
+},
+{
+"text": "für",
+"type": "word",
+"start": 1.04,
+"end": 1.12
+},
+{
+"text": "heute:",
+"type": "word",
+"start": 1.2,
+"end": 1.72
+},
+{
+"text": "fünf",
+"type": "word",
+"start": 1.92,
+"end": 2.16
+},
+{
+"text": "Meldungen,",
+"type": "word",
+"start": 2.2,
+"end": 2.8
+},
+{
+"text": "eine",
+"type": "word",
+"start": 2.96,
+"end": 3.12
+},
+{
+"text": "Minute!",
+"type": "word",
+"start": 3.2,
+"end": 3.88
+},
+{
+"text": "[serious]",
+"type": "word",
+"start": 4.08,
+"end": 4.14
+},
+{
+"text": "Eins:",
+"type": "word",
+"start": 4.16,
+"end": 4.88
+},
+{
+"text": "Cyberangriff",
+"type": "word",
+"start": 4.96,
+"end": 5.68
+},
+{
+"text": "auf",
+"type": "word",
+"start": 5.76,
+"end": 5.84
+},
+{
+"text": "den",
+"type": "word",
+"start": 5.92,
+"end": 6
+},
+{
+"text": "polnischen",
+"type": "word",
+"start": 6.08,
+"end": 6.48
+},
+{
+"text": "Energiekonzern",
+"type": "word",
+"start": 6.56,
+"end": 7.44
+},
+{
+"text": "Orlen.",
+"type": "word",
+"start": 7.52,
+"end": 8.24
+},
+{
+"text": "Gashandel",
+"type": "word",
+"start": 8.347,
+"end": 8.72
+},
+{
+"text": "gestoppt,",
+"type": "word",
+"start": 8.8,
+"end": 9.52
+},
+{
+"text": "Tankstellen",
+"type": "word",
+"start": 9.6,
+"end": 10.08
+},
+{
+"text": "in",
+"type": "word",
+"start": 10.16,
+"end": 10.24
+},
+{
+"text": "Litauen",
+"type": "word",
+"start": 10.36,
+"end": 10.72
+},
+{
+"text": "geschlossen.",
+"type": "word",
+"start": 10.84,
+"end": 11.68
+},
+{
+"text": "Zwei:",
+"type": "word",
+"start": 11.76,
+"end": 12.4
+},
+{
+"text": "Smart-Home-Hersteller",
+"type": "word",
+"start": 12.56,
+"end": 13.52
+},
+{
+"text": "Shelly.",
+"type": "word",
+"start": 13.6,
+"end": 14.24
+},
+{
+"text": "Angreifer",
+"type": "word",
+"start": 14.36,
+"end": 14.8
+},
+{
+"text": "kamen",
+"type": "word",
+"start": 14.88,
+"end": 15.12
+},
+{
+"text": "an",
+"type": "word",
+"start": 15.2,
+"end": 15.28
+},
+{
+"text": "E-Mail-Adressen",
+"type": "word",
+"start": 15.36,
+"end": 16.08
+},
+{
+"text": "und",
+"type": "word",
+"start": 16.16,
+"end": 16.24
+},
+{
+"text": "Geräte-IPs.",
+"type": "word",
+"start": 16.32,
+"end": 17.52
+},
+{
+"text": "Ändere",
+"type": "word",
+"start": 17.56,
+"end": 17.92
+},
+{
+"text": "dein",
+"type": "word",
+"start": 17.96,
+"end": 18.08
+},
+{
+"text": "Passwort",
+"type": "word",
+"start": 18.16,
+"end": 18.56
+},
+{
+"text": "direkt",
+"type": "word",
+"start": 18.64,
+"end": 19.04
+},
+{
+"text": "in",
+"type": "word",
+"start": 19.12,
+"end": 19.2
+},
+{
+"text": "der",
+"type": "word",
+"start": 19.28,
+"end": 19.36
+},
+{
+"text": "App!",
+"type": "word",
+"start": 19.48,
+"end": 20
+},
+{
+"text": "Drei:",
+"type": "word",
+"start": 20.107,
+"end": 20.64
+},
+{
+"text": "Datenleck",
+"type": "word",
+"start": 20.747,
+"end": 21.2
+},
+{
+"text": "bei",
+"type": "word",
+"start": 21.28,
+"end": 21.36
+},
+{
+"text": "Douglas",
+"type": "word",
+"start": 21.44,
+"end": 21.84
+},
+{
+"text": "und",
+"type": "word",
+"start": 21.92,
+"end": 22
+},
+{
+"text": "Flaconi.",
+"type": "word",
+"start": 22.08,
+"end": 22.88
+},
+{
+"text": "Namen,",
+"type": "word",
+"start": 22.92,
+"end": 23.36
+},
+{
+"text": "Kontaktdaten",
+"type": "word",
+"start": 23.44,
+"end": 24.16
+},
+{
+"text": "und",
+"type": "word",
+"start": 24.24,
+"end": 24.4
+},
+{
+"text": "Bestelldaten",
+"type": "word",
+"start": 24.52,
+"end": 25.2
+},
+{
+"text": "könnten",
+"type": "word",
+"start": 25.28,
+"end": 25.68
+},
+{
+"text": "abgeflossen",
+"type": "word",
+"start": 25.76,
+"end": 26.24
+},
+{
+"text": "sein.",
+"type": "word",
+"start": 26.32,
+"end": 26.96
+},
+{
+"text": "Vier:",
+"type": "word",
+"start": 27.04,
+"end": 27.6
+},
+{
+"text": "Apple",
+"type": "word",
+"start": 27.76,
+"end": 27.92
+},
+{
+"text": "schließt",
+"type": "word",
+"start": 28,
+"end": 28.28
+},
+{
+"text": "mit",
+"type": "word",
+"start": 28.32,
+"end": 28.48
+},
+{
+"text": "iOS",
+"type": "word",
+"start": 28.56,
+"end": 28.96
+},
+{
+"text": "27.3",
+"type": "word",
+"start": 29.04,
+"end": 30.24
+},
+{
+"text": "über",
+"type": "word",
+"start": 30.48,
+"end": 30.8
+},
+{
+"text": "hundert",
+"type": "word",
+"start": 30.88,
+"end": 31.2
+},
+{
+"text": "Lücken.",
+"type": "word",
+"start": 31.28,
+"end": 31.84
+},
+{
+"text": "Eine",
+"type": "word",
+"start": 32,
+"end": 32.16
+},
+{
+"text": "ließ",
+"type": "word",
+"start": 32.24,
+"end": 32.48
+},
+{
+"text": "Apps",
+"type": "word",
+"start": 32.56,
+"end": 32.8
+},
+{
+"text": "deine",
+"type": "word",
+"start": 32.84,
+"end": 33.04
+},
+{
+"text": "Passwörter",
+"type": "word",
+"start": 33.12,
+"end": 33.68
+},
+{
+"text": "mitlesen.",
+"type": "word",
+"start": 33.76,
+"end": 34.4
+},
+{
+"text": "Also:",
+"type": "word",
+"start": 34.6,
+"end": 34.92
+},
+{
+"text": "Update!",
+"type": "word",
+"start": 35.04,
+"end": 35.8
+},
+{
+"text": "Fünf:",
+"type": "word",
+"start": 36,
+"end": 36.72
+},
+{
+"text": "VMware.",
+"type": "word",
+"start": 36.92,
+"end": 37.68
+},
+{
+"text": "Drei",
+"type": "word",
+"start": 37.72,
+"end": 37.92
+},
+{
+"text": "kritische",
+"type": "word",
+"start": 38,
+"end": 38.4
+},
+{
+"text": "Lücken",
+"type": "word",
+"start": 38.48,
+"end": 38.72
+},
+{
+"text": "erlauben",
+"type": "word",
+"start": 38.8,
+"end": 39.12
+},
+{
+"text": "den",
+"type": "word",
+"start": 39.2,
+"end": 39.28
+},
+{
+"text": "Ausbruch",
+"type": "word",
+"start": 39.36,
+"end": 39.84
+},
+{
+"text": "aus",
+"type": "word",
+"start": 39.92,
+"end": 40
+},
+{
+"text": "virtuellen",
+"type": "word",
+"start": 40.08,
+"end": 40.56
+},
+{
+"text": "Maschinen.",
+"type": "word",
+"start": 40.64,
+"end": 41.24
+},
+{
+"text": "Patches",
+"type": "word",
+"start": 41.36,
+"end": 41.76
+},
+{
+"text": "sind",
+"type": "word",
+"start": 41.8,
+"end": 42
+},
+{
+"text": "da.",
+"type": "word",
+"start": 42.12,
+"end": 42.4
+},
+{
+"text": "[warmly]",
+"type": "word",
+"start": 42.56,
+"end": 42.624
+},
+{
+"text": "Tipp",
+"type": "word",
+"start": 42.64,
+"end": 42.8
+},
+{
+"text": "des",
+"type": "word",
+"start": 42.88,
+"end": 42.96
+},
+{
+"text": "Tages:",
+"type": "word",
+"start": 43.04,
+"end": 43.68
+},
+{
+"text": "Rechne",
+"type": "word",
+"start": 43.84,
+"end": 44.16
+},
+{
+"text": "mit",
+"type": "word",
+"start": 44.24,
+"end": 44.32
+},
+{
+"text": "Phishing-Mails",
+"type": "word",
+"start": 44.4,
+"end": 45.04
+},
+{
+"text": "zu",
+"type": "word",
+"start": 45.12,
+"end": 45.2
+},
+{
+"text": "diesen",
+"type": "word",
+"start": 45.28,
+"end": 45.44
+},
+{
+"text": "Vorfällen.",
+"type": "word",
+"start": 45.52,
+"end": 46.12
+},
+{
+"text": "Passwörter",
+"type": "word",
+"start": 46.24,
+"end": 46.8
+},
+{
+"text": "nur",
+"type": "word",
+"start": 46.96,
+"end": 47.12
+},
+{
+"text": "in",
+"type": "word",
+"start": 47.2,
+"end": 47.28
+},
+{
+"text": "der",
+"type": "word",
+"start": 47.32,
+"end": 47.36
+},
+{
+"text": "App",
+"type": "word",
+"start": 47.44,
+"end": 47.6
+},
+{
+"text": "ändern,",
+"type": "word",
+"start": 47.68,
+"end": 48.24
+},
+{
+"text": "nie",
+"type": "word",
+"start": 48.32,
+"end": 48.56
+},
+{
+"text": "über",
+"type": "word",
+"start": 48.68,
+"end": 48.8
+},
+{
+"text": "Links!",
+"type": "word",
+"start": 49,
+"end": 49.36
+},
+{
+"text": "Folg",
+"type": "word",
+"start": 49.52,
+"end": 49.76
+},
+{
+"text": "uns",
+"type": "word",
+"start": 49.84,
+"end": 50
+},
+{
+"text": "für",
+"type": "word",
+"start": 50.08,
+"end": 50.16
+},
+{
+"text": "die",
+"type": "word",
+"start": 50.24,
+"end": 50.32
+},
+{
+"text": "tägliche",
+"type": "word",
+"start": 50.4,
+"end": 50.8
+},
+{
+"text": "Cyberlage.",
+"type": "word",
+"start": 50.88,
+"end": 51.84
+}
+]

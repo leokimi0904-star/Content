@@ -9,7 +9,8 @@ Lies zuerst:
 - `KANAL-STANDARD.md`
 - `template/pop.js` (alle Bausteine)
 - die Referenz-Beispiele:
-  - `episodes/2026-12-19-douglas-flaconi/episode.js` (Daily News, langes Format)
+  - `episodes/2026-12-19-news/episode.js` (Daily News mit 5 Meldungen, `newsScene`-Muster)
+  - `episodes/2026-12-19-douglas-flaconi/episode.js` (Einzelthema, langes Format)
   - `episodes/2026-12-19-wissen-phishing/episode.js` (Erklärvideo)
 
 ## 1. Voiceover (ElevenLabs-Connector)
@@ -22,12 +23,13 @@ Lies zuerst:
 
    Kein Retry-Spam, denn jeder Aufruf kostet Credits.
 3. Frage `creative_get_flow_run_status` ab, bis die Aufnahme fertig ist.
-4. Lade die Datei über `fallback_download_url` mit curl nach `episodes/<id>/vo_raw.mp3`.
-5. Speichere die `words`-Liste aus der Antwort unverändert als `episodes/<id>/vo_words.json`.
+4. Sobald der Status `all_completed` ist, rufe `python3 tools/el_fetch.py episodes/<id> <generation_id>` auf.
+   Das lädt `vo_raw.mp3` und speichert die Wort-Zeitstempel als `vo_words.json`. Nichts abschreiben.
 
 ## 2. Timing
 1. Rufe `python3 tools/vo_prepare.py episodes/<id> --analyze` auf. Es zeigt Länge, Pausen und das nötige Tempo.
-2. Ziel: 30–60 s. Lege `vo.json` an mit `{"cuts": [], "tempo": 1.05, "aliases": {}, "target": 60}`.
+2. Ziel: 30–60 s. Lege `vo.json` an mit `{"cuts": [], "tempo": 1.08, "aliases": {}, "target": 60}`.
+   Tempo 1.08 für Daily News, 1.05 für Erklärvideos.
    Ist die Sprache länger als ca. 60 s, streiche einen Satz in einer echten Stille.
    - Die Stille-Liste zeigt die Stellen.
    - Trage den Schnitt in `vo.json` ein, z. B. `{"cuts": [[12.36, 15.47]], "tempo": "auto"}`.
@@ -48,6 +50,10 @@ Gestaltung:
 - Untertitel: Am Ende von `render(t)` immer `captions(t,{until:TL._ende+0.1})` aufrufen. Das zeigt jedes Wort automatisch aus `captions.json`.
 - Szenen-Grafik nur zwischen y 280 und 1250.
 - Szenen-Sticker zeigen Schlüsselwörter, Zahlen und Begriffe. Farben: rot für Gefahr, blau für Marken, gelb für Fachbegriffe.
+- Daily News:
+  - Intro mit Datum, `bigSticker('5 CYBER-NEWS')` und 5 Schlagzeilen ab Frame 0 (Startzeit -1)
+  - je Meldung `newsScene(...)` (siehe Beispiel): `newsHead`, Illustration y 480–840, höchstens 3 Fakten-Sticker ab y 880, Quellen bei y 1200
+  - Fakten-Sticker kurz halten. Sie dürfen nicht über x 930 hinausragen und nicht in die Quellenzeile laufen.
 - Erklärvideos: `chapter(n,'TITEL',X,290,t,w('Zwei:'))` pro Warnzeichen oder Schritt.
 - Folgen-Karte: `followCard(t,END+0.15,{y:1300,clickAt:END+0.95})`.
 - Keine leeren Momente. Wenn eine Szene auf Wörter wartet, zeige Platzhalter (`cardList` mit `placeholders`), eine Illustration oder einen Zähler.

@@ -314,3 +314,69 @@ function urlBar(x,y,t,t0,{url='meine-bnak.de/login',bad=[7,10],tBad=1e9}={}){
     ctx.lineWidth=8;ctx.strokeStyle=Q.red;ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.stroke();ctx.restore();}
   ctx.restore();
 }
+
+// ============================================================================
+// Daily-News-Überblick (5 Meldungen): Fortschritt, Meldungs-Kopf, Illustrationen
+// ============================================================================
+// Fünf Punkte unter der Kopfzeile, aktueller Punkt gelb und breit
+function progressDots(t,n,total,{y=262}={}){
+  const gap=18,dw=26,aw=74;let tot=0;for(let i=1;i<=total;i++)tot+=(i===n?aw:dw)+(i<total?gap:0);
+  let x=540-tot/2;
+  for(let i=1;i<=total;i++){const ww=i===n?aw:dw;ctx.beginPath();ctx.roundRect(x+3,y+3,ww,22,11);ctx.fillStyle=Q.ink;ctx.fill();
+    ctx.beginPath();ctx.roundRect(x,y,ww,22,11);ctx.fillStyle=i<n?Q.ink:i===n?Q.yellow:Q.white;ctx.fill();ctx.lineWidth=4;ctx.strokeStyle=Q.ink;ctx.stroke();x+=ww+gap;}
+}
+// Kopf einer Meldung: Fortschritt + Nummer + Titel
+function newsHead(t,n,total,title,t0,{fill=Q.yellow}={}){
+  progressDots(t,n,total);chapter(n,title,SAFE_L,320,t,t0,{fill});
+}
+// Zapfsäule (Energie, Tankstellen) – ab tAlert rot mit Warnung
+function fuelPump(x,y,t,tAlert){
+  const ka=eBack(prog(t,tAlert,tAlert+.35));
+  ctx.save();ctx.translate(x,y);ctx.lineWidth=7;ctx.strokeStyle=Q.ink;ctx.lineJoin='round';
+  ctx.beginPath();ctx.moveTo(120,-60);ctx.lineTo(180,-60);ctx.lineTo(180,120);ctx.quadraticCurveTo(180,160,150,160);ctx.stroke();
+  shadowBox(-140,-180,260,340,22,ka>0?Q.red:Q.white,{lw:7,off:12});
+  shadowBox(-105,-140,190,110,12,ka>0?Q.ink:'#cfe0ff',{lw:6,off:0});
+  if(ka>0){ctx.save();ctx.translate(-10,-85);ctx.scale(ka,ka);txt('STOPP',0,16,{sz:44,w:900,f:F,col:Q.yellow,align:'center'});ctx.restore();}
+  else{txt('0,00 €',-10,-70,{sz:40,w:800,f:F,col:Q.ink,align:'center'});}
+  shadowBox(-160,160,300,40,10,Q.ink,{lw:0,off:0});
+  ctx.restore();
+}
+// Cloud-Dienst mit Warnung ab tHit
+function cloudService(x,y,t,tHit,{fill=Q.white,label=''}={}){
+  const k=eBack(prog(t,tHit,tHit+.3)),sh=prog(t,tHit,tHit+.4)<1&&t>tHit?Math.sin(t*60)*5:0;
+  ctx.save();ctx.translate(x+sh,y);
+  const path=()=>{ctx.beginPath();ctx.arc(-110,30,70,Math.PI*0.5,Math.PI*1.5);ctx.arc(-30,-40,95,Math.PI*1.05,Math.PI*1.9);ctx.arc(95,-5,80,Math.PI*1.3,Math.PI*0.5);ctx.closePath();};
+  ctx.save();ctx.translate(12,12);path();ctx.fillStyle=Q.ink;ctx.fill();ctx.restore();
+  path();ctx.fillStyle=fill;ctx.fill();ctx.lineWidth=7;ctx.strokeStyle=Q.ink;ctx.stroke();
+  if(label)txt(label,0,40,{sz:fit(label,44,240,900,F),w:900,f:F,col:Q.ink,align:'center'});
+  if(k>0){ctx.save();ctx.translate(130,-90);ctx.scale(k,k);ctx.fillStyle=Q.red;ctx.strokeStyle=Q.ink;ctx.lineWidth=6;
+    ctx.beginPath();ctx.moveTo(0,-56);ctx.lineTo(58,44);ctx.lineTo(-58,44);ctx.closePath();ctx.fill();ctx.stroke();txt('!',0,32,{sz:64,w:900,f:F,col:Q.white,align:'center'});ctx.restore();}
+  ctx.restore();
+}
+// Smartphone; ab tUpd erscheint auf dem Display ein Update-Symbol mit Text
+function smartphone(x,y,t,tUpd,{label='iOS 27.3',fill=Q.blue}={}){
+  ctx.save();ctx.translate(x,y);
+  shadowBox(-120,-220,240,440,36,Q.ink,{lw:7,off:12});
+  ctx.fillStyle=fill;rrect(-104,-190,208,380,20);ctx.fill();
+  ctx.fillStyle=Q.ink;rrect(-36,-206,72,14,7);ctx.fill();
+  const k=eBack(prog(t,tUpd,tUpd+.35));
+  if(k>0){ctx.save();ctx.scale(k,k);ctx.rotate((t-tUpd)*2.5);ctx.lineWidth=14;ctx.strokeStyle=Q.white;ctx.lineCap='round';
+    ctx.beginPath();ctx.arc(0,-30,58,0.3,Math.PI*1.7);ctx.stroke();
+    ctx.fillStyle=Q.white;ctx.beginPath();const a=Math.PI*1.7;ctx.translate(Math.cos(a)*58,-30+Math.sin(a)*58);ctx.rotate(a+Math.PI/2);ctx.moveTo(0,-22);ctx.lineTo(22,6);ctx.lineTo(-22,6);ctx.closePath();ctx.fill();ctx.restore();
+    txt(label,0,110,{sz:fit(label,40,190,900,F),w:900,f:F,col:Q.white,align:'center',a:clamp(k)});}
+  ctx.restore();
+}
+// Virtuelle Maschine bricht aus: Rechner-Kasten mit Fenster "VM", ab tOut springt ein roter Block heraus
+function vmEscape(x,y,t,tOut){
+  ctx.save();ctx.translate(x,y);
+  shadowBox(-230,-170,460,320,22,Q.white,{lw:7,off:12});
+  ctx.fillStyle='#eef1f7';ctx.fillRect(-226,-166,452,50);ctx.lineWidth=5;ctx.strokeStyle=Q.ink;ctx.beginPath();ctx.moveTo(-230,-116);ctx.lineTo(230,-116);ctx.stroke();
+  [Q.red,Q.yellow,Q.mint].forEach((c,i)=>{ctx.beginPath();ctx.arc(-196+i*34,-141,10,0,7);ctx.fillStyle=c;ctx.fill();ctx.stroke();});
+  txt('SERVER',140,-128,{sz:26,w:900,f:F,col:'#666',align:'center'});
+  shadowBox(-150,-80,240,180,16,'#cfe0ff',{lw:6,off:6});txt('VM',-30,30,{sz:64,w:900,f:F,col:Q.ink,align:'center'});
+  const k=eOut(prog(t,tOut,tOut+.45));
+  if(k>0){const bx=lerp(-30,150,k),by=lerp(10,-230,k);ctx.save();ctx.translate(bx,by);ctx.rotate(k*0.5);
+    shadowBox(-50,-50,100,100,14,Q.red,{lw:6,off:7});txt('!',0,28,{sz:72,w:900,f:F,col:Q.white,align:'center'});ctx.restore();
+    ctx.strokeStyle=Q.ink;ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(60,-80);ctx.lineTo(80,-50);ctx.lineTo(70,-20);ctx.lineTo(90,10);ctx.stroke();}
+  ctx.restore();
+}

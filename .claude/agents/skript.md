@@ -15,8 +15,22 @@ Lies zuerst:
 `episodes/JJJJ-MM-TT-<stichwort>/` (Kleinbuchstaben, Bindestriche), darin `script.md` und `caption.md`.
 
 ## Voiceover-Text
-**Daily News (30–60 s, 70–130 Wörter, ideal ca. 95):**
-Vorbild ist `episodes/2026-12-19-douglas-flaconi/`. Aufbau in 5–7 Szenen:
+**Daily News (5 Meldungen, 100–125 Wörter, ergibt ca. 45–55 s):**
+Vorbild ist `episodes/2026-12-19-news/`. Ordnername: `episodes/JJJJ-MM-TT-news/`.
+- Intro, ca. 9 Wörter: „Deine Cyber-News für heute: fünf Meldungen, eine Minute!“
+- 5× Meldung, je 13–18 Wörter:
+  - „Eins: <Wer/Was>.“
+  - 1–2 kurze Sätze mit der wichtigsten Folge oder Zahl
+  - optional ein Mini-Tipp („Also: Update!“)
+- Tipp des Tages, der möglichst für mehrere Meldungen gilt, dann „Folg uns für die tägliche Cyberlage.“
+- Im Szenenplan je Meldung festlegen:
+  - Titel (1–3 Wörter, Großbuchstaben)
+  - Illustration
+  - höchstens 3 Fakten-Sticker (je höchstens ca. 22 Zeichen)
+  - Quellen-Kürzel
+- In caption.md: alle 5 Meldungen ausführlicher, mit Quellen-URLs.
+
+Einzelthema (nur auf Wunsch), Vorbild `episodes/2026-12-19-douglas-flaconi/`, Aufbau in 5–7 Szenen:
 - **A Hook (0–2 s):** „Eilmeldung“ oder eine überraschende Aussage plus Marke.
 - **B Was ist passiert:** ein Satz.
 - **C Zahl:** wie viele Menschen betroffen sind.
@@ -55,7 +69,7 @@ Erstelle eine Tabelle mit den Spalten Szene | gesprochener Text | Bild | Hinterg
 Verfügbare Bausteine aus `template/pop.js`, nichts Unmögliches verlangen:
 - Sticker, großer Titel-Sticker, kleiner Hinweis-Sticker, Untertitel (automatisch), Kapitel-Nummer
 - Zähler, Icon-Raster, Checkliste mit roten oder grünen Markern, Folgen-Karte
-- Illustrationen: Flugzeug, fallende Datenkarten, Schloss (springt auf), Tickets, Mail am Angelhaken, Laptop mit Warnung, Einkaufstüte, Datenbank, Wecker, Push-Nachricht, Mail-Ansicht mit markierter Zeile, Adressleiste mit Lupe
+- Illustrationen: Zapfsäule, Cloud-Dienst, Smartphone mit Update, Server mit ausbrechender VM, Flugzeug, fallende Datenkarten, Schloss (springt auf), Tickets, Mail am Angelhaken, Laptop mit Warnung, Einkaufstüte, Datenbank, Wecker, Push-Nachricht, Mail-Ansicht mit markierter Zeile, Adressleiste mit Lupe
 - Icons: person, phone, ticket, card, mail, lock, key, home, id, box, bag, bookmark
 
 Neue Illustrationen sind möglich, dann kurz beschreiben (flach, dicke Kontur).
