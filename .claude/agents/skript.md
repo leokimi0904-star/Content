@@ -46,6 +46,7 @@ Vorbild ist `episodes/2026-12-19-wissen-phishing/`. Aufbau:
 - 3–4 nummerierte Kapitel („Eins: …“, „Zwei: …“), die im Bild als Kapitel 1–4 erscheinen
 - „Im Zweifel …“-Tipp
 - „Speicher dir das Video …“
+- Letzter Satz: „Folg uns für die tägliche Cyberlage.“ Er wird eine eigene Schluss-Sequenz (Outro).
 - Ordnername: `episodes/JJJJ-MM-TT-wissen-<thema>/`
 
 Stil:
