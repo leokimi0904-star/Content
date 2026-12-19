@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="lib.js"></script>
+<script src="pop.js"></script>
+<script>
+// Lädt eine Folge: player.html?ep=episodes/<id>
+// Die Folge (episode.js) definiert window.EPISODE = { scenes(TL), render(t), sfx(TL), duration }
+const EP_DIR = new URLSearchParams(location.search).get('ep');
+window.ready = (async () => {
+  const base = '../node_modules/@fontsource/rubik/files/rubik-latin-';
+  for (const wgt of [500,600,700,800,900]) {
+    const f = new FontFace('Rubik', `url(${base}${wgt}-normal.woff2)`, { weight: String(wgt) });
+    await f.load(); document.fonts.add(f);
+  }
+  TL = await (await fetch(`../${EP_DIR}/timeline.json`)).json();
+  await new Promise((res, rej) => { const s = document.createElement('script'); s.src = `../${EP_DIR}/episode.js`; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  setScenes(window.EPISODE.scenes(TL));
+  window.render = t => window.EPISODE.render(t);
+  window.getSfx = () => window.EPISODE.sfx ? window.EPISODE.sfx(TL) : [];
+  window.duration = window.EPISODE.duration || 15;
+  window.render(0);
+  return true;
+})();
+</script></body></html>

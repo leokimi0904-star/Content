@@ -1,0 +1,10 @@
+node_modules/
+# Zwischenstände (werden von tools/make_video.sh neu erzeugt)
+episodes/*/preview/
+episodes/*/vo_final.wav
+episodes/*/bed.wav
+episodes/*/mix.wav
+episodes/*/sfx.json
+# Fertige Videos nicht ins Repo (zu groß auf Dauer) – sie kommen im Chat
+*.mp4
+.DS_Store

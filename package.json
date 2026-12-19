@@ -1,0 +1,13 @@
+{
+  "name": "cyberlage-daily",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Faceless Cybersecurity-Kanal: Vorlage, Werkzeuge und Folgen (Pop-Motion-Design, 9:16)",
+  "scripts": {
+    "video": "bash tools/make_video.sh",
+    "sheet": "node tools/render.js"
+  },
+  "dependencies": {
+    "@fontsource/rubik": "^5.1.0"
+  }
+}
