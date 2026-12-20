@@ -1,0 +1,620 @@
+[
+{
+"text": "[excited]",
+"type": "word",
+"start": 0,
+"end": 0.067
+},
+{
+"text": "Deine",
+"type": "word",
+"start": 0.08,
+"end": 0.32
+},
+{
+"text": "Cyber-News",
+"type": "word",
+"start": 0.4,
+"end": 0.96
+},
+{
+"text": "für",
+"type": "word",
+"start": 1.04,
+"end": 1.12
+},
+{
+"text": "heute:",
+"type": "word",
+"start": 1.16,
+"end": 1.76
+},
+{
+"text": "fünf",
+"type": "word",
+"start": 1.8,
+"end": 2
+},
+{
+"text": "Meldungen,",
+"type": "word",
+"start": 2.08,
+"end": 2.8
+},
+{
+"text": "eine",
+"type": "word",
+"start": 2.84,
+"end": 3.04
+},
+{
+"text": "Minute!",
+"type": "word",
+"start": 3.28,
+"end": 3.6
+},
+{
+"text": "[serious]",
+"type": "word",
+"start": 4,
+"end": 4.048
+},
+{
+"text": "Eins:",
+"type": "word",
+"start": 4.064,
+"end": 4.8
+},
+{
+"text": "Hugendubel",
+"type": "word",
+"start": 4.84,
+"end": 5.36
+},
+{
+"text": "ist",
+"type": "word",
+"start": 5.44,
+"end": 5.6
+},
+{
+"text": "erneut",
+"type": "word",
+"start": 5.76,
+"end": 6.08
+},
+{
+"text": "Ziel",
+"type": "word",
+"start": 6.16,
+"end": 6.4
+},
+{
+"text": "eines",
+"type": "word",
+"start": 6.44,
+"end": 6.64
+},
+{
+"text": "Cyberangriffs.",
+"type": "word",
+"start": 6.72,
+"end": 7.84
+},
+{
+"text": "Onlineshop,",
+"type": "word",
+"start": 7.92,
+"end": 8.64
+},
+{
+"text": "App",
+"type": "word",
+"start": 8.76,
+"end": 8.88
+},
+{
+"text": "und",
+"type": "word",
+"start": 8.96,
+"end": 9.12
+},
+{
+"text": "E-Book-Downloads",
+"type": "word",
+"start": 9.2,
+"end": 10
+},
+{
+"text": "sind",
+"type": "word",
+"start": 10.04,
+"end": 10.24
+},
+{
+"text": "offline,",
+"type": "word",
+"start": 10.48,
+"end": 10.88
+},
+{
+"text": "die",
+"type": "word",
+"start": 10.92,
+"end": 10.96
+},
+{
+"text": "Filialen",
+"type": "word",
+"start": 11.04,
+"end": 11.52
+},
+{
+"text": "haben",
+"type": "word",
+"start": 11.6,
+"end": 11.84
+},
+{
+"text": "offen.",
+"type": "word",
+"start": 11.92,
+"end": 12.64
+},
+{
+"text": "Zwei:",
+"type": "word",
+"start": 12.68,
+"end": 13.36
+},
+{
+"text": "Booking.com",
+"type": "word",
+"start": 13.52,
+"end": 14.24
+},
+{
+"text": "warnt.",
+"type": "word",
+"start": 14.32,
+"end": 14.96
+},
+{
+"text": "Bei",
+"type": "word",
+"start": 15,
+"end": 15.04
+},
+{
+"text": "einem",
+"type": "word",
+"start": 15.08,
+"end": 15.28
+},
+{
+"text": "Dienstleister",
+"type": "word",
+"start": 15.36,
+"end": 16
+},
+{
+"text": "für",
+"type": "word",
+"start": 16.08,
+"end": 16.16
+},
+{
+"text": "Identitätsprüfung",
+"type": "word",
+"start": 16.28,
+"end": 17.28
+},
+{
+"text": "könnten",
+"type": "word",
+"start": 17.36,
+"end": 17.68
+},
+{
+"text": "Ausweisdaten",
+"type": "word",
+"start": 17.76,
+"end": 18.56
+},
+{
+"text": "und",
+"type": "word",
+"start": 18.64,
+"end": 18.72
+},
+{
+"text": "Selfies",
+"type": "word",
+"start": 18.8,
+"end": 19.28
+},
+{
+"text": "abgeflossen",
+"type": "word",
+"start": 19.36,
+"end": 19.84
+},
+{
+"text": "sein.",
+"type": "word",
+"start": 19.92,
+"end": 20.56
+},
+{
+"text": "Drei:",
+"type": "word",
+"start": 20.6,
+"end": 21.2
+},
+{
+"text": "One-Password.",
+"type": "word",
+"start": 21.32,
+"end": 22.32
+},
+{
+"text": "Der",
+"type": "word",
+"start": 22.36,
+"end": 22.4
+},
+{
+"text": "Hack",
+"type": "word",
+"start": 22.48,
+"end": 22.72
+},
+{
+"text": "begann",
+"type": "word",
+"start": 22.8,
+"end": 23.04
+},
+{
+"text": "mit",
+"type": "word",
+"start": 23.12,
+"end": 23.2
+},
+{
+"text": "einem",
+"type": "word",
+"start": 23.24,
+"end": 23.44
+},
+{
+"text": "gefälschten",
+"type": "word",
+"start": 23.52,
+"end": 24
+},
+{
+"text": "Bewerbungsgespräch.",
+"type": "word",
+"start": 24.08,
+"end": 25.36
+},
+{
+"text": "Namen",
+"type": "word",
+"start": 25.4,
+"end": 25.76
+},
+{
+"text": "und",
+"type": "word",
+"start": 25.84,
+"end": 25.92
+},
+{
+"text": "E-Mail-Adressen",
+"type": "word",
+"start": 26,
+"end": 26.64
+},
+{
+"text": "sind",
+"type": "word",
+"start": 26.72,
+"end": 26.88
+},
+{
+"text": "weg,",
+"type": "word",
+"start": 27,
+"end": 27.36
+},
+{
+"text": "die",
+"type": "word",
+"start": 27.44,
+"end": 27.52
+},
+{
+"text": "Passwort-Tresore",
+"type": "word",
+"start": 27.6,
+"end": 28.4
+},
+{
+"text": "nicht.",
+"type": "word",
+"start": 28.48,
+"end": 29.12
+},
+{
+"text": "Vier:",
+"type": "word",
+"start": 29.2,
+"end": 29.76
+},
+{
+"text": "die",
+"type": "word",
+"start": 29.8,
+"end": 29.84
+},
+{
+"text": "Linux-Lücke",
+"type": "word",
+"start": 29.92,
+"end": 30.56
+},
+{
+"text": "Dirty",
+"type": "word",
+"start": 30.72,
+"end": 31.04
+},
+{
+"text": "Wrap.",
+"type": "word",
+"start": 31.12,
+"end": 31.68
+},
+{
+"text": "Lokale",
+"type": "word",
+"start": 31.76,
+"end": 32.08
+},
+{
+"text": "Nutzer",
+"type": "word",
+"start": 32.16,
+"end": 32.48
+},
+{
+"text": "bekommen",
+"type": "word",
+"start": 32.6,
+"end": 32.88
+},
+{
+"text": "Root-Rechte.",
+"type": "word",
+"start": 32.96,
+"end": 33.84
+},
+{
+"text": "Patches",
+"type": "word",
+"start": 33.88,
+"end": 34.24
+},
+{
+"text": "sind",
+"type": "word",
+"start": 34.28,
+"end": 34.48
+},
+{
+"text": "da!",
+"type": "word",
+"start": 34.6,
+"end": 35.12
+},
+{
+"text": "Fünf:",
+"type": "word",
+"start": 35.16,
+"end": 35.76
+},
+{
+"text": "Der",
+"type": "word",
+"start": 35.8,
+"end": 35.84
+},
+{
+"text": "Bundestag",
+"type": "word",
+"start": 35.92,
+"end": 36.48
+},
+{
+"text": "beschließt",
+"type": "word",
+"start": 36.6,
+"end": 36.96
+},
+{
+"text": "eine",
+"type": "word",
+"start": 37.013,
+"end": 37.12
+},
+{
+"text": "Speicherpflicht",
+"type": "word",
+"start": 37.2,
+"end": 38
+},
+{
+"text": "für",
+"type": "word",
+"start": 38.04,
+"end": 38.08
+},
+{
+"text": "IP-Adressen,",
+"type": "word",
+"start": 38.16,
+"end": 39.2
+},
+{
+"text": "drei",
+"type": "word",
+"start": 39.24,
+"end": 39.44
+},
+{
+"text": "Monate",
+"type": "word",
+"start": 39.52,
+"end": 39.92
+},
+{
+"text": "lang.",
+"type": "word",
+"start": 40.04,
+"end": 40.32
+},
+{
+"text": "[warmly]",
+"type": "word",
+"start": 40.48,
+"end": 40.533
+},
+{
+"text": "Tipp",
+"type": "word",
+"start": 40.547,
+"end": 40.64
+},
+{
+"text": "des",
+"type": "word",
+"start": 40.72,
+"end": 40.88
+},
+{
+"text": "Tages:",
+"type": "word",
+"start": 40.92,
+"end": 41.6
+},
+{
+"text": "Öffne",
+"type": "word",
+"start": 41.64,
+"end": 42
+},
+{
+"text": "keine",
+"type": "word",
+"start": 42.08,
+"end": 42.32
+},
+{
+"text": "Testaufgaben",
+"type": "word",
+"start": 42.48,
+"end": 43.2
+},
+{
+"text": "von",
+"type": "word",
+"start": 43.28,
+"end": 43.36
+},
+{
+"text": "fremden",
+"type": "word",
+"start": 43.44,
+"end": 43.84
+},
+{
+"text": "Recruitern.",
+"type": "word",
+"start": 43.96,
+"end": 44.72
+},
+{
+"text": "Genau",
+"type": "word",
+"start": 44.84,
+"end": 45.12
+},
+{
+"text": "so",
+"type": "word",
+"start": 45.24,
+"end": 45.36
+},
+{
+"text": "fing",
+"type": "word",
+"start": 45.44,
+"end": 45.6
+},
+{
+"text": "der",
+"type": "word",
+"start": 45.68,
+"end": 45.76
+},
+{
+"text": "One-Password-Hack",
+"type": "word",
+"start": 45.84,
+"end": 46.72
+},
+{
+"text": "an.",
+"type": "word",
+"start": 46.8,
+"end": 47.2
+},
+{
+"text": "Folg",
+"type": "word",
+"start": 47.24,
+"end": 47.44
+},
+{
+"text": "uns",
+"type": "word",
+"start": 47.52,
+"end": 47.68
+},
+{
+"text": "für",
+"type": "word",
+"start": 47.76,
+"end": 47.84
+},
+{
+"text": "die",
+"type": "word",
+"start": 47.92,
+"end": 48
+},
+{
+"text": "tägliche",
+"type": "word",
+"start": 48.08,
+"end": 48.48
+},
+{
+"text": "Cyberlage.",
+"type": "word",
+"start": 48.56,
+"end": 49.52
+}
+]
